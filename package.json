@@ -1,0 +1,12 @@
+{
+  "name": "3d-wrestling-what-if",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Clickable Creator OS dashboard for 3D Wrestling what if episodes",
+  "scripts": {
+    "dev": "npx serve -l 3000 .",
+    "vercel:dev": "npx vercel dev",
+    "deploy": "npx vercel --prod"
+  }
+}
