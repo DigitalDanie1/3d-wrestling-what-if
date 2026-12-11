@@ -1,4 +1,4 @@
-/* MAT STORY × 3D Wrestling What-If — Real-Time Three.js 3D POV & Mandu-gwi v5 Broadcast Compositor */
+/* MAT STORY × 3D Wrestling What-If — Ultra-Wide 105° GoPro Action-Cam 3D POV Engine + Mandu-gwi v5 Compositor */
 (() => {
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
   const lerp = (a, b, t) => a + (b - a) * clamp(t, 0, 1);
@@ -10,7 +10,7 @@
   function singletHexFromText(text, fallbackHex) {
     const s = String(text || '').toLowerCase();
     if (s.includes('노란') || s.includes('옐로') || s.includes('yellow') || s.includes('gold')) return { main: 0xd9a416, trim: 0x3b2a04, shoe: 0x261d08 };
-    if (s.includes('빨간') || s.includes('레드') || s.includes('홍') || s.includes('red') || s.includes('crimson')) return { main: 0xc9262c, trim: 0x420b0f, shoe: 0x380d12 };
+    if (s.includes('빨간') || s.includes('레드') || s.includes('홍') || s.includes('red') || s.includes('crimson')) return { main: 0xd6282e, trim: 0x450b0f, shoe: 0x2b0b0e };
     if (s.includes('네이비') || s.includes('navy')) return { main: 0x1a3e8c, trim: 0x0b1a3d, shoe: 0x0e1d3d };
     if (s.includes('파란') || s.includes('블루') || s.includes('청') || s.includes('blue')) return { main: 0x1f64dc, trim: 0x0d2554, shoe: 0x102347 };
     if (s.includes('검정') || s.includes('블랙') || s.includes('black')) return { main: 0x242836, trim: 0x0c0e14, shoe: 0x12151f };
@@ -18,7 +18,7 @@
     return fallbackHex;
   }
 
-  // Load Mandu-gwi v5 6-pack sprites once
+  // Load Mandu-gwi v5 6-pack sprites
   const AVATAR_PATHS = {
     idle: './assets/avatar/01_idle.png',
     talk: './assets/avatar/02_talk.png',
@@ -34,7 +34,7 @@
     avatarImages[k] = img;
   });
 
-  // Procedural Olympic Wrestling Mat texture
+  // Authentic Olympic / Real Wrestling Gym Mat Texture (blue & vivid orange-yellow like IIS TV / MMA gym refs!)
   function createWrestlingMatTexture() {
     const size = 1024;
     const c = document.createElement('canvas');
@@ -42,48 +42,55 @@
     const g = c.getContext('2d');
     const cx = size / 2, cy = size / 2;
 
-    g.fillStyle = '#173056';
+    // Bright athletic royal-navy outer gym mat
+    g.fillStyle = '#244682';
     g.fillRect(0, 0, size, size);
 
-    // Mat seams
-    g.strokeStyle = 'rgba(10, 22, 42, 0.55)';
+    // Realistic mat panel seam lines
+    g.strokeStyle = 'rgba(12, 24, 50, 0.35)';
     g.lineWidth = 3;
-    for (let i = 1; i < 6; i++) {
-      const p = (size * i) / 6;
+    for (let i = 1; i < 8; i++) {
+      const p = (size * i) / 8;
       g.beginPath(); g.moveTo(p, 0); g.lineTo(p, size); g.stroke();
       g.beginPath(); g.moveTo(0, p); g.lineTo(size, p); g.stroke();
     }
 
-    // Golden outer ring
-    g.fillStyle = '#c99324';
-    g.beginPath(); g.arc(cx, cy, size * 0.40, 0, Math.PI * 2); g.fill();
+    // Vivid orange-yellow Olympic protection band (just like IIS TV reference!)
+    g.fillStyle = '#e89618';
+    g.beginPath(); g.arc(cx, cy, size * 0.41, 0, Math.PI * 2); g.fill();
 
-    // Inner athletic tan mat
-    g.fillStyle = '#644c34';
-    g.beginPath(); g.arc(cx, cy, size * 0.378, 0, Math.PI * 2); g.fill();
+    // Inner wrestling circle (rich Olympic royal blue)
+    g.fillStyle = '#2c4f94';
+    g.beginPath(); g.arc(cx, cy, size * 0.355, 0, Math.PI * 2); g.fill();
 
-    // Crimson passivity ring
-    g.strokeStyle = '#a32124';
-    g.lineWidth = size * 0.036;
-    g.beginPath(); g.arc(cx, cy, size * 0.330, 0, Math.PI * 2); g.stroke();
-
-    // Center highlight
-    const rg = g.createRadialGradient(cx, cy, 0, cx, cy, size * 0.31);
-    rg.addColorStop(0, 'rgba(130, 99, 68, 0.36)');
-    rg.addColorStop(1, 'rgba(60, 44, 30, 0)');
+    // Subtle gym spotlight center sheen
+    const rg = g.createRadialGradient(cx, cy, 0, cx, cy, size * 0.34);
+    rg.addColorStop(0, 'rgba(130, 175, 255, 0.22)');
+    rg.addColorStop(1, 'rgba(20, 40, 80, 0)');
     g.fillStyle = rg;
-    g.beginPath(); g.arc(cx, cy, size * 0.31, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(cx, cy, size * 0.34, 0, Math.PI * 2); g.fill();
 
-    // Center circle
-    g.strokeStyle = 'rgba(222, 194, 118, 0.88)';
-    g.lineWidth = 6;
-    g.beginPath(); g.arc(cx, cy, size * 0.082, 0, Math.PI * 2); g.stroke();
+    // Inner passivity dashed/thin orange ring
+    g.strokeStyle = '#f0a224';
+    g.lineWidth = 10;
+    g.beginPath(); g.arc(cx, cy, size * 0.085, 0, Math.PI * 2); g.stroke();
 
-    // Starting lines
-    g.fillStyle = '#2572e8';
-    g.fillRect(cx - size * 0.15, cy - 36, 12, 72);
-    g.fillStyle = '#d42c30';
-    g.fillRect(cx + size * 0.15 - 12, cy - 36, 12, 72);
+    // Starting lines (Blue & Red)
+    g.fillStyle = '#3b82f6';
+    g.fillRect(cx - size * 0.14, cy - 36, 12, 72);
+    g.fillStyle = '#ef4444';
+    g.fillRect(cx + size * 0.14 - 12, cy - 36, 12, 72);
+
+    // Subtle vinyl mat scuff/grain
+    let seed = 918273;
+    g.fillStyle = 'rgba(255,255,255,0.028)';
+    for (let i = 0; i < 2400; i++) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const gx = seed % size;
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const gy = seed % size;
+      g.fillRect(gx, gy, 3, 3);
+    }
 
     const tex = new THREE.CanvasTexture(c);
     tex.anisotropy = 4;
@@ -91,16 +98,123 @@
     return tex;
   }
 
-  // Articulated 3D Wrestler Rig
+  // Gym Wall Padding Banner Texture (authentic MMA/Wrestling gym walls like reference Shorts!)
+  function createGymWallTexture() {
+    const c = document.createElement('canvas');
+    c.width = 1024; c.height = 256;
+    const g = c.getContext('2d');
+    g.fillStyle = '#1b2232';
+    g.fillRect(0, 0, 1024, 256);
+
+    // Padded vertical wall cushion seams
+    for (let x = 0; x < 1024; x += 64) {
+      g.fillStyle = x % 128 === 0 ? '#20293d' : '#192030';
+      g.fillRect(x, 40, 62, 216);
+      g.fillStyle = 'rgba(0,0,0,0.45)';
+      g.fillRect(x + 62, 40, 2, 216);
+    }
+    // Bold gym typography stripe ("MAT STORY WRESTLING")
+    g.fillStyle = 'rgba(225, 45, 45, 0.82)';
+    g.fillRect(0, 0, 1024, 38);
+    g.font = '900 92px -apple-system, BlinkMacSystemFont, Impact, sans-serif';
+    g.fillStyle = 'rgba(235, 62, 48, 0.24)';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText('MAT STORY · WRESTLING', 512, 148);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.repeat.set(2, 1);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  // Dedicated First-Person Action-Cam Viewmodel Arms (Just like f_7gzRB6QTo & IeDM7r4ci80!)
+  // Mounted directly to camera so viewer's own left/right forearms & grasping hands frame lower-left/right cleanly!
+  function createFirstPersonArms() {
+    const group = new THREE.Group();
+    const skinMat = new THREE.MeshStandardMaterial({ color: 0xc99672, roughness: 0.54, metalness: 0.02 });
+    const tapeMat = new THREE.MeshStandardMaterial({ color: 0xf0f0ec, roughness: 0.85 });
+    const bandMat = new THREE.MeshStandardMaterial({ color: 0x1f64dc, roughness: 0.62 });
+
+    function makeFPArm(side) {
+      // side: -1 left, +1 right
+      const armRoot = new THREE.Group();
+      // Forearm coming in from bottom-corner toward forward (-Z in camera space!)
+      const forearm = new THREE.Mesh(new THREE.CapsuleGeometry(0.044, 0.34, 8, 14), skinMat);
+      forearm.rotation.x = deg(90);
+      forearm.position.set(0, 0, -0.17);
+      armRoot.add(forearm);
+
+      // Colored sleeve/wristband indicator (tints to match current POV fighter's singlet!)
+      const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.049, 0.052, 0.12, 14), bandMat);
+      sleeve.rotation.x = deg(90);
+      sleeve.position.set(0, 0, -0.02);
+      armRoot.add(sleeve);
+
+      // Crisp white athletic wrist tape
+      const tape = new THREE.Mesh(new THREE.CylinderGeometry(0.041, 0.042, 0.068, 14), tapeMat);
+      tape.rotation.x = deg(90);
+      tape.position.set(0, 0, -0.31);
+      armRoot.add(tape);
+
+      // Articulated grappling hand (open/curled active hand-fighting pose!)
+      const hand = new THREE.Group();
+      hand.position.set(0, 0, -0.37);
+      armRoot.add(hand);
+
+      const palm = new THREE.Mesh(new THREE.BoxGeometry(0.078, 0.036, 0.088), skinMat);
+      hand.add(palm);
+
+      // 4 slightly curled fingers reaching forward (-Z)
+      for (let f = 0; f < 4; f++) {
+        const fx = (f - 1.5) * 0.019;
+        const fBase = new THREE.Mesh(new THREE.CapsuleGeometry(0.0095, 0.042, 4, 8), skinMat);
+        fBase.position.set(fx, -0.006, -0.062);
+        fBase.rotation.x = deg(72);
+        hand.add(fBase);
+      }
+      // Opposable thumb on inner side
+      const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.0115, 0.042, 4, 8), skinMat);
+      thumb.position.set(-side * 0.046, 0.006, -0.024);
+      thumb.rotation.set(deg(75), 0, deg(-side * 42));
+      hand.add(thumb);
+
+      return { root: armRoot, hand };
+    }
+
+    const left = makeFPArm(-1);
+    const right = makeFPArm(1);
+    group.add(left.root);
+    group.add(right.root);
+    group.visible = false;
+
+    return {
+      group,
+      left,
+      right,
+      setTint(hex) { bandMat.color.setHex(hex); },
+      // Pose helper: lx/ly/lz, rx/ry/rz in camera local coordinates (-Z is forward!)
+      pose(lPos, lRot, rPos, rRot) {
+        left.root.position.set(lPos[0], lPos[1], lPos[2]);
+        left.root.rotation.set(deg(lRot[0]), deg(lRot[1]), deg(lRot[2]));
+        right.root.position.set(rPos[0], rPos[1], rPos[2]);
+        right.root.rotation.set(deg(rRot[0]), deg(rRot[1]), deg(rRot[2]));
+      }
+    };
+  }
+
+  // Articulated 3D Wrestler Rig (Full-Body Opponent + Overview)
   function createWrestlerRig(palette, isDefender) {
     const root = new THREE.Group();
-    const singletMat = new THREE.MeshStandardMaterial({ color: palette.main, roughness: 0.65, metalness: 0.04 });
-    const trimMat = new THREE.MeshStandardMaterial({ color: palette.trim, roughness: 0.62 });
-    const skinMat = new THREE.MeshStandardMaterial({ color: isDefender ? 0xc89572 : 0xbd8866, roughness: 0.56, metalness: 0.01 });
-    const hairMat = new THREE.MeshStandardMaterial({ color: 0x191a20, roughness: 0.82 });
-    const shoeMat = new THREE.MeshStandardMaterial({ color: palette.shoe, roughness: 0.50 });
-    const tapeMat = new THREE.MeshStandardMaterial({ color: 0xe6e6e2, roughness: 0.88 });
-    const eyeMat = new THREE.MeshStandardMaterial({ color: 0x101014, roughness: 0.3 });
+    const singletMat = new THREE.MeshStandardMaterial({ color: palette.main, roughness: 0.62, metalness: 0.04 });
+    const trimMat = new THREE.MeshStandardMaterial({ color: palette.trim, roughness: 0.60 });
+    const skinMat = new THREE.MeshStandardMaterial({ color: isDefender ? 0xc89572 : 0xbd8866, roughness: 0.54, metalness: 0.01 });
+    const hairMat = new THREE.MeshStandardMaterial({ color: 0x16171d, roughness: 0.80 });
+    const shoeMat = new THREE.MeshStandardMaterial({ color: palette.shoe, roughness: 0.48 });
+    const tapeMat = new THREE.MeshStandardMaterial({ color: 0xebebea, roughness: 0.86 });
+    const eyeMat = new THREE.MeshStandardMaterial({ color: 0x0c0c10, roughness: 0.25 });
+    const whiteEyeMat = new THREE.MeshStandardMaterial({ color: 0xf4f4f2, roughness: 0.35 });
 
     const mesh = (geo, mat, pos = [0, 0, 0], scale = [1, 1, 1], rot = [0, 0, 0]) => {
       const m = new THREE.Mesh(geo, mat);
@@ -140,7 +254,7 @@
     neck.add(head);
 
     const eyeAnchor = new THREE.Object3D();
-    eyeAnchor.position.set(0, 0.07, 0.11);
+    eyeAnchor.position.set(0, 0.07, 0.10);
     head.add(eyeAnchor);
 
     const headVisuals = new THREE.Group();
@@ -152,15 +266,19 @@
     headVisuals.add(mesh(new THREE.SphereGeometry(0.109, 16, 12), hairMat, [0, 0.092, -0.014], [0.93, 0.92, 1.02]));
 
     // Cauliflower ears
-    const earR = isDefender ? 0.022 : 0.027;
+    const earR = isDefender ? 0.022 : 0.028;
     headVisuals.add(mesh(new THREE.SphereGeometry(earR, 10, 10), skinMat, [-0.098, 0.055, -0.004], [0.62, 1.15, 0.95]));
     headVisuals.add(mesh(new THREE.SphereGeometry(earR, 10, 10), skinMat, [0.098, 0.055, -0.004], [0.62, 1.15, 0.95]));
 
-    // Brows & Eyes
-    headVisuals.add(mesh(new THREE.BoxGeometry(0.038, 0.011, 0.016), hairMat, [-0.033, 0.080, 0.092], [1, 1, 1], [0, 0, deg(-12)]));
-    headVisuals.add(mesh(new THREE.BoxGeometry(0.038, 0.011, 0.016), hairMat, [0.033, 0.080, 0.092], [1, 1, 1], [0, 0, deg(12)]));
-    headVisuals.add(mesh(new THREE.SphereGeometry(0.012, 8, 8), eyeMat, [-0.033, 0.060, 0.092]));
-    headVisuals.add(mesh(new THREE.SphereGeometry(0.012, 8, 8), eyeMat, [0.033, 0.060, 0.092]));
+    // Expressive intense face (looks awesome when opponent lunges into the GoPro lens!)
+    headVisuals.add(mesh(new THREE.BoxGeometry(0.042, 0.012, 0.016), hairMat, [-0.034, 0.082, 0.093], [1, 1, 1], [0, 0, deg(-14)]));
+    headVisuals.add(mesh(new THREE.BoxGeometry(0.042, 0.012, 0.016), hairMat, [0.034, 0.082, 0.093], [1, 1, 1], [0, 0, deg(14)]));
+    headVisuals.add(mesh(new THREE.SphereGeometry(0.015, 8, 8), whiteEyeMat, [-0.033, 0.062, 0.089]));
+    headVisuals.add(mesh(new THREE.SphereGeometry(0.015, 8, 8), whiteEyeMat, [0.033, 0.062, 0.089]));
+    headVisuals.add(mesh(new THREE.SphereGeometry(0.009, 8, 8), eyeMat, [-0.033, 0.062, 0.100]));
+    headVisuals.add(mesh(new THREE.SphereGeometry(0.009, 8, 8), eyeMat, [0.033, 0.062, 0.100]));
+    // Focused mouth line
+    headVisuals.add(mesh(new THREE.BoxGeometry(0.036, 0.009, 0.010), trimMat, [0, 0.015, 0.094]));
 
     function buildArm(side) {
       const shoulder = new THREE.Group();
@@ -223,6 +341,7 @@
         trimMat.color.setHex(pal.trim);
         shoeMat.color.setHex(pal.shoe);
       },
+      setVisible(v) { root.visible = v; },
       setHeadVisible(v) { headVisuals.visible = v; },
       applyPose(p) {
         root.position.set(p.pos[0], p.pos[1], p.pos[2]);
@@ -245,7 +364,7 @@
     };
   }
 
-  // Key Wrestling Poses
+  // Key Wrestling Poses (Realistic spacing for ultra-wide 105° GoPro head-to-toe framing!)
   const POSES = {
     defStance: () => ({
       pos: [-0.62, 0, 0], yaw: 90, pelvisY: 0.80, pelvisPitch: 0, pelvisRoll: 0,
@@ -259,44 +378,42 @@
       shL: [-78, -16, 12], elL: -34, shR: [-66, 18, -12], elR: -44,
       legL: [14, 28, -42, -8], legR: [-36, 52, -16, 8]
     }),
-    defFlared: () => ({
-      ...POSES.defStance(), pos: [-0.68, 0, 0.02], pelvisY: 0.85, spinePitch: 14, headPitch: -10,
-      shR: [-76, 56, -26], elR: -16, shL: [-66, -46, 22], elL: -22,
-      legL: [-24, 34, -10, -8], legR: [10, 20, -30, 8]
+    // Wide spacing for GoPro full-body opponent framing (like f_7gzRB6QTo & qpxmu95y9IA!)
+    defFacingWide: () => ({
+      ...POSES.defStance(), pos: [-0.95, 0, 0], pelvisY: 0.84, spinePitch: 22, headPitch: -18,
+      shL: [-62, -28, 14], elL: -46, shR: [-72, 34, -18], elR: -28,
+      legL: [-32, 46, -14, -10], legR: [12, 24, -36, 10]
     }),
-    attLevelDrop: () => ({
-      ...POSES.attStance(), pos: [0.42, 0, 0.04], pelvisY: 0.58, spinePitch: 44, headPitch: -34,
-      shL: [-92, -20, 14], elL: -24, shR: [-90, 20, -14], elR: -24,
+    defFlaredWide: () => ({
+      ...POSES.defFacingWide(), pos: [-0.95, 0, 0.04], pelvisY: 0.86, spinePitch: 16, headPitch: -12,
+      shR: [-66, 32, -16], elR: -38, shL: [-60, -28, 16], elL: -42,
+      legL: [-26, 36, -12, -10], legR: [12, 22, -32, 10]
+    }),
+    attFacingWide: () => ({
+      ...POSES.attStance(), pos: [0.95, 0, 0], pelvisY: 0.80, spinePitch: 28, headPitch: -22,
+      shL: [-72, -24, 14], elL: -44, shR: [-68, 24, -14], elR: -44,
+      legL: [12, 26, -38, -10], legR: [-34, 48, -14, 10]
+    }),
+    attLevelDropWide: () => ({
+      ...POSES.attFacingWide(), pos: [0.42, 0, 0.02], pelvisY: 0.56, spinePitch: 48, headPitch: -38,
+      shL: [-94, -18, 14], elL: -20, shR: [-94, 18, -14], elR: -20,
       legL: [-58, 92, -26, -12], legR: [18, 62, -62, 12]
     }),
-    attShootImpact: () => ({
-      ...POSES.attLevelDrop(), pos: [-0.08, 0, 0.03], pelvisY: 0.62, spinePitch: 38, headPitch: -26,
-      shL: [-86, -26, 32], elL: -64, shR: [-88, 26, -32], elR: -64
-    }),
-    defSlammed: () => ({
-      ...POSES.defFlared(), pos: [-1.05, 0, 0.14], pelvisY: 0.34, pelvisPitch: -56, pelvisRoll: 46,
-      spinePitch: -6, headPitch: 10, shL: [-108, -50, 18], elL: -28, shR: [-102, 50, -18], elR: -28,
-      legL: [-48, 38, 0, -18], legR: [-20, 30, 0, 18]
-    }),
-    defElbowTuck: () => ({
-      ...POSES.defStance(), pos: [-0.62, 0, 0.08], yaw: 82, pelvisY: 0.77, spinePitch: 30, headPitch: -24,
-      shR: [-42, 4, 18], elR: -92, shL: [-74, -18, 16], elL: -48
-    }),
-    defStepOutUnderhook: () => ({
-      ...POSES.defElbowTuck(), pos: [-0.34, 0, 0.56], yaw: 128, pelvisY: 0.78, spinePitch: 30, headPitch: -22,
-      shL: [-106, -14, 16], elL: -52, shR: [-52, 14, -12], elR: -76
+    attLungeIntoLens: () => ({
+      ...POSES.attLevelDropWide(), pos: [-0.52, 0, 0.02], pelvisY: 0.68, spinePitch: 42, headPitch: -26,
+      shL: [-96, -24, 34], elL: -58, shR: [-96, 24, -34], elR: -58
     }),
     attOffBalance: () => ({
-      ...POSES.attStance(), pos: [0.48, 0, 0.06], yaw: -74, pelvisY: 0.85, spinePitch: 2, spineYaw: 18, headPitch: 14,
-      shR: [-118, 40, -10], elR: -26, shL: [-62, -38, 12], elL: -34
+      ...POSES.attFacingWide(), pos: [0.48, 0, 0.04], yaw: -74, pelvisY: 0.88, spinePitch: -4, spineYaw: 22, headPitch: 18,
+      shR: [-126, 46, -12], elR: -22, shL: [-68, -42, 14], elL: -30
     }),
     attSnappedDown: () => ({
-      ...POSES.attOffBalance(), pos: [0.76, 0, -0.26], yaw: -56, pelvisY: 0.34, pelvisPitch: 56, pelvisRoll: -24,
+      ...POSES.attOffBalance(), pos: [0.68, 0, -0.22], yaw: -54, pelvisY: 0.34, pelvisPitch: 58, pelvisRoll: -26,
       spinePitch: 28, shL: [-85, -34, 10], elL: -30, shR: [-95, 38, -14], elR: -25,
       legL: [-62, 92, -20, -16], legR: [-52, 88, -20, 16]
     }),
     defDominantFinish: () => ({
-      ...POSES.defStepOutUnderhook(), pos: [-0.08, 0, 0.34], yaw: 128, pelvisY: 0.80, spinePitch: 34, headPitch: -14,
+      ...POSES.defStance(), pos: [-0.08, 0, 0.34], yaw: 128, pelvisY: 0.80, spinePitch: 34, headPitch: -14,
       shL: [-78, -16, 16], elL: -42, shR: [-72, 18, -14], elR: -46
     })
   };
@@ -362,7 +479,6 @@
     return lines.slice(0, maxLines);
   }
 
-  // Synthesized WebAudio SFX for live preview & video recording
   class SoundFX {
     constructor() {
       this.ctx = null;
@@ -385,15 +501,15 @@
       const g = this.ctx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(118, now);
-      osc.frequency.exponentialRampToValueAtTime(34, now + 0.55);
+      osc.frequency.exponentialRampToValueAtTime(32, now + 0.58);
       g.gain.setValueAtTime(0.001, now);
       g.gain.linearRampToValueAtTime(gainVal, now + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
       osc.connect(g);
       g.connect(this.ctx.destination);
       g.connect(this.dest);
       osc.start(now);
-      osc.stop(now + 0.68);
+      osc.stop(now + 0.70);
     }
     playRewind(gainVal = 0.14) {
       if (!this.enabled) return;
@@ -439,7 +555,7 @@
     constructor(canvas, opts = {}) {
       this.canvas = canvas;
       this.g = canvas.getContext('2d');
-      this.aspect = opts.aspect || '16:9'; // '16:9' | '9:16'
+      this.aspect = opts.aspect || '16:9';
       this.showAvatar = opts.showAvatar !== false;
       this.useRealClips = opts.useRealClips !== false;
       this.sfx = new SoundFX();
@@ -449,7 +565,6 @@
       this.canvas.width = this.w;
       this.canvas.height = this.h;
 
-      // Offscreen Three.js WebGL renderer
       this.glCanvas = document.createElement('canvas');
       this.glCanvas.width = this.w;
       this.glCanvas.height = this.h;
@@ -458,18 +573,23 @@
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      this.renderer.toneMappingExposure = 0.96;
+      this.renderer.toneMappingExposure = 1.04;
 
       this.scene = new THREE.Scene();
-      this.scene.background = new THREE.Color(0x0a0f1c);
-      this.scene.fog = new THREE.Fog(0x0a0f1c, 9.5, 22);
+      this.scene.background = new THREE.Color(0x161d2c);
+      this.scene.fog = new THREE.Fog(0x161d2c, 12, 28);
 
-      this.camera = new THREE.PerspectiveCamera(46, this.w / this.h, 0.06, 50);
+      this.camera = new THREE.PerspectiveCamera(48, this.w / this.h, 0.04, 50);
+      this.scene.add(this.camera);
 
-      // Build Arena & Mat
+      // Attach dedicated GoPro 1st-Person Viewmodel Arms directly to camera!
+      this.fpArms = createFirstPersonArms();
+      this.camera.add(this.fpArms.group);
+
+      // Authentic Bright Wrestling Gym Room (Floor + Mat + Padded Walls + Overhead Fluorescent Strips!)
       const floor = new THREE.Mesh(
         new THREE.PlaneGeometry(36, 36),
-        new THREE.MeshStandardMaterial({ color: 0x090e1a, roughness: 0.88 })
+        new THREE.MeshStandardMaterial({ color: 0x161c28, roughness: 0.85 })
       );
       floor.rotation.x = -Math.PI / 2;
       floor.position.y = -0.05;
@@ -477,59 +597,82 @@
       this.scene.add(floor);
 
       const matTex = createWrestlingMatTexture();
-      const matSide = new THREE.MeshStandardMaterial({ color: 0x0f2140, roughness: 0.78 });
-      const matTop = new THREE.MeshStandardMaterial({ map: matTex, roughness: 0.72, metalness: 0.02 });
-      const matMesh = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.10, 8.6), [matSide, matSide, matTop, matSide, matSide, matSide]);
+      const matSide = new THREE.MeshStandardMaterial({ color: 0x162b52, roughness: 0.72 });
+      const matTop = new THREE.MeshStandardMaterial({ map: matTex, roughness: 0.56, metalness: 0.04 });
+      const matMesh = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.10, 10.5), [matSide, matSide, matTop, matSide, matSide, matSide]);
       matMesh.position.y = -0.05;
       matMesh.receiveShadow = true;
       this.scene.add(matMesh);
 
-      // Arena perimeter barrier + glowing orange trim
-      const wallMat = new THREE.MeshStandardMaterial({ color: 0x0d1424, roughness: 0.88 });
-      const stripMat = new THREE.MeshStandardMaterial({ color: 0xe8611a, emissive: 0x8f3808, emissiveIntensity: 0.9 });
+      // Padded Wrestling Gym Walls (visible in 105° ultra-wide GoPro POV!)
+      const wallTex = createGymWallTexture();
+      const wallMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.78 });
+      const upperWallMat = new THREE.MeshStandardMaterial({ color: 0x262f42, roughness: 0.88 });
       for (let i = 0; i < 4; i++) {
         const ang = (i * Math.PI) / 2;
-        const dist = 7.2;
-        const wall = new THREE.Mesh(new THREE.BoxGeometry(14.4, 0.85, 0.25), wallMat);
-        wall.position.set(Math.sin(ang) * dist, 0.42, Math.cos(ang) * dist);
-        wall.rotation.y = ang;
-        this.scene.add(wall);
-        const strip = new THREE.Mesh(new THREE.BoxGeometry(14.2, 0.05, 0.27), stripMat);
-        strip.position.y = 0.43;
-        wall.add(strip);
+        const dist = 6.2;
+        const pad = new THREE.Mesh(new THREE.BoxGeometry(12.4, 2.2, 0.18), wallMat);
+        pad.position.set(Math.sin(ang) * dist, 1.1, Math.cos(ang) * dist);
+        pad.rotation.y = ang;
+        this.scene.add(pad);
+
+        const upper = new THREE.Mesh(new THREE.BoxGeometry(12.4, 2.4, 0.16), upperWallMat);
+        upper.position.set(Math.sin(ang) * dist, 3.4, Math.cos(ang) * dist);
+        upper.rotation.y = ang;
+        this.scene.add(upper);
       }
 
-      // Cinema Arena Lighting
-      const key = new THREE.SpotLight(0xfff5e6, 75, 22, deg(48), 0.5, 1.3);
-      key.position.set(0.5, 6.2, 2.5);
+      // Gym Ceiling + Bright Overhead Fluorescent Light Strips (spins past your eyes during mat slam just like f_7gzRB6QTo!)
+      const ceil = new THREE.Mesh(
+        new THREE.PlaneGeometry(13, 13),
+        new THREE.MeshStandardMaterial({ color: 0x1e2536, roughness: 0.9 })
+      );
+      ceil.rotation.x = Math.PI / 2;
+      ceil.position.y = 4.55;
+      this.scene.add(ceil);
+
+      const beamMat = new THREE.MeshStandardMaterial({ color: 0x131926, roughness: 0.8 });
+      const fluorMat = new THREE.MeshBasicMaterial({ color: 0xf6f9ff });
+      for (let z = -3.8; z <= 3.8; z += 1.9) {
+        const beam = new THREE.Mesh(new THREE.BoxGeometry(12.4, 0.16, 0.22), beamMat);
+        beam.position.set(0, 4.46, z);
+        this.scene.add(beam);
+
+        for (let x = -3.2; x <= 3.2; x += 3.2) {
+          const lamp = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.06, 0.18), fluorMat);
+          lamp.position.set(x, 4.35, z);
+          this.scene.add(lamp);
+        }
+      }
+
+      // Bright Crisp Gym Lighting
+      const key = new THREE.SpotLight(0xfffaf2, 95, 24, deg(60), 0.55, 1.2);
+      key.position.set(0.4, 5.4, 2.2);
       key.castShadow = true;
       key.shadow.mapSize.set(1024, 1024);
       key.shadow.bias = -0.0005;
       this.scene.add(key);
 
-      const rimBlue = new THREE.DirectionalLight(0x6bb8ff, 1.15);
-      rimBlue.position.set(-4, 3.2, -3.2);
+      const hemi = new THREE.HemisphereLight(0xeef4ff, 0x263c66, 1.25);
+      this.scene.add(hemi);
+
+      const rimBlue = new THREE.DirectionalLight(0x7cc4ff, 0.85);
+      rimBlue.position.set(-4, 3.6, -3.0);
       this.scene.add(rimBlue);
 
-      const rimAmber = new THREE.DirectionalLight(0xff9f57, 1.05);
-      rimAmber.position.set(4.2, 3.0, -2.8);
+      const rimAmber = new THREE.DirectionalLight(0xffb570, 0.75);
+      rimAmber.position.set(4.2, 3.4, -2.5);
       this.scene.add(rimAmber);
 
-      const fill = new THREE.PointLight(0xd9e6ff, 8, 16);
-      fill.position.set(0, 2.3, 3.6);
-      this.scene.add(fill);
-
-      this.scene.add(new THREE.AmbientLight(0x94a8cc, 0.85));
-
-      // Wrestler Rigs (defender on left, attacker on right)
+      // Wrestler Rigs
       this.defender = createWrestlerRig({ main: 0x1f64dc, trim: 0x0d2554, shoe: 0x102347 }, true);
-      this.attacker = createWrestlerRig({ main: 0xc9262c, trim: 0x420b0f, shoe: 0x380d12 }, false);
+      this.attacker = createWrestlerRig({ main: 0xd6282e, trim: 0x450b0f, shoe: 0x2b0b0e }, false);
       this.scene.add(this.defender.root);
       this.scene.add(this.attacker.root);
 
       // 3D Target Torus Ring
       this.ringMat = new THREE.MeshStandardMaterial({ color: 0xff7a1f, emissive: 0xf26b0f, emissiveIntensity: 1.2, roughness: 0.3 });
-      this.targetRing = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.015, 12, 32), this.ringMat);
+      this.targetRing = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.015, 12, 32), this.ringMat);
       this.targetRing.visible = false;
       this.scene.add(this.targetRing);
 
@@ -538,7 +681,7 @@
       const cyanMat = new THREE.MeshStandardMaterial({ color: 0x1ee2fa, emissive: 0x12b8d6, emissiveIntensity: 1.1 });
       for (let i = 0; i < 7; i++) {
         const a = -0.35 + i * 0.24;
-        const rad = 1.10;
+        const rad = 1.15;
         const cone = new THREE.Mesh(new THREE.ConeGeometry(0.058, 0.15, 10), cyanMat);
         cone.position.set(-0.05 - Math.cos(a) * rad * 0.55, 0.06, Math.sin(a) * rad * 0.85);
         cone.rotation.set(deg(90), -a + 0.45, 0);
@@ -547,6 +690,8 @@
       this.counterArc.visible = false;
       this.scene.add(this.counterArc);
 
+      this.attPalette = { main: 0xd6282e, trim: 0x450b0f, shoe: 0x2b0b0e };
+      this.defPalette = { main: 0x1f64dc, trim: 0x0d2554, shoe: 0x102347 };
       this.episode = null;
       this.mediaVideos = {};
       this.rafId = null;
@@ -579,12 +724,11 @@
 
     setEpisode(ep, mediaUrls = {}) {
       this.episode = ep;
-      const attPal = singletHexFromText(ep.attackerSinglet, { main: 0xc9262c, trim: 0x420b0f, shoe: 0x380d12 });
-      const defPal = singletHexFromText(ep.defenderSinglet, { main: 0x1f64dc, trim: 0x0d2554, shoe: 0x102347 });
-      this.attacker.setPalette(attPal);
-      this.defender.setPalette(defPal);
+      this.attPalette = singletHexFromText(ep.attackerSinglet, { main: 0xd6282e, trim: 0x450b0f, shoe: 0x2b0b0e });
+      this.defPalette = singletHexFromText(ep.defenderSinglet, { main: 0x1f64dc, trim: 0x0d2554, shoe: 0x102347 });
+      this.attacker.setPalette(this.attPalette);
+      this.defender.setPalette(this.defPalette);
 
-      // Prepare optional real HTMLVideoElements for hybrid playback
       const slots = {
         source: mediaUrls.sourceClipUrl || '',
         attacker: mediaUrls.attacker_povVideoUrl || '',
@@ -592,10 +736,7 @@
         whatif: mediaUrls.whatif_branchVideoUrl || ''
       };
       Object.entries(slots).forEach(([key, url]) => {
-        if (!url) {
-          this.mediaVideos[key] = null;
-          return;
-        }
+        if (!url) { this.mediaVideos[key] = null; return; }
         if (this.mediaVideos[key] && this.mediaVideos[key].dataset.src === url) return;
         const v = document.createElement('video');
         v.src = url;
@@ -636,7 +777,6 @@
         }
         return clamp(Math.sqrt(sum / this.audioData.length) * 4.5, 0, 1);
       }
-      // Natural Korean speech cadence simulation when playing without uploaded WAV
       if (!this.isPlaying) return 0.18;
       const phrase = Math.sin(t * 2.1) > -0.45 ? 1 : 0;
       const syl = Math.max(0, Math.sin(t * 14.5) * 0.55 + Math.sin(t * 9.2) * 0.45);
@@ -659,15 +799,18 @@
       const p = clamp(beatSec / dur, 0, 1);
       const t = totalElapsedSec;
 
+      this.defender.setVisible(true);
+      this.attacker.setVisible(true);
       this.defender.setHeadVisible(true);
       this.attacker.setHeadVisible(true);
+      this.fpArms.group.visible = false;
       this.targetRing.visible = false;
       this.counterArc.visible = false;
-      this.camera.fov = this.aspect === '9:16' ? 58 : 46;
+      this.camera.fov = this.aspect === '9:16' ? 60 : 48;
 
       let topLeftLabel = 'MAT STORY · 1:1 정밀 복기';
       let topLeftAccent = '#f57324';
-      let topRightLabel = '● 3D TACTICAL ENGINE';
+      let topRightLabel = '● 3D ACTION-CAM ENGINE';
       let topRightBg = 'rgba(20, 32, 56, 0.92)';
       let hudTagText = '';
       let hudTagColor = '#ef4444';
@@ -677,11 +820,12 @@
       let showVhsGlitch = false;
       let showSpeedLines = false;
       let speedStrength = 0;
+      let koTunnelStrength = 0; // f_7gzRB6QTo grayscale radial tunnel-vision knockout/slam effect!
       let flashAlpha = 0;
       let forcedAvatar = null;
       let shakeX = 0, shakeY = 0;
 
-      // Choose video source if user uploaded a real clip for this beat
+      // Optional uploaded real clip backing
       let backingVideo = null;
       if (this.useRealClips) {
         if ((beatIdx === 0 || beatIdx === 4) && this.mediaVideos.source && this.mediaVideos.source.readyState >= 2) {
@@ -695,23 +839,23 @@
         }
       }
 
-      // 3D Choreography per beat
+      // === 5-BEAT CHOREOGRAPHY (105° GoPro Action-Cam POV inspired by ref Shorts!) ===
       if (beatIdx === 0) {
-        // BEAT 0: Mat Overview -> FREEZE Tactical Breakdown
-        const freezeAt = Math.min(1.4, dur * 0.25);
+        // BEAT 0: Mat Overview -> FREEZE Tactical Analysis
+        const freezeAt = Math.min(1.4, dur * 0.24);
         const defP = POSES.defStance();
         const attP = POSES.attStance();
         if (beatSec < freezeAt) {
           const k = smoothstep(beatSec / freezeAt);
-          defP.pos[0] = -0.74 + 0.12 * k;
-          attP.pos[0] = 0.74 - 0.12 * k;
+          defP.pos[0] = -0.78 + 0.16 * k;
+          attP.pos[0] = 0.78 - 0.16 * k;
           defP.shR[0] = -56 - 22 * k;
           attP.shL[0] = -58 - 20 * k;
         } else {
           showFreezeCallout = true;
           topRightLabel = '⏸ FREEZE · 전술 분석 중';
           topRightBg = 'rgba(198, 34, 38, 0.95)';
-          flashAlpha = Math.max(0, 1 - (beatSec - freezeAt) / 0.28) * 0.36;
+          flashAlpha = Math.max(0, 1 - (beatSec - freezeAt) / 0.28) * 0.34;
           if (this.isPlaying && !this.playedBeatSfx['b0_freeze']) {
             this.playedBeatSfx['b0_freeze'] = true;
             this.sfx.playBoom(0.24);
@@ -729,8 +873,7 @@
         if (beatSec >= freezeAt) {
           this.targetRing.visible = true;
           this.targetRing.position.set(0, 1.04, 0.04);
-          const pulse = 1 + 0.12 * Math.sin((beatSec - freezeAt) * 8);
-          this.targetRing.scale.setScalar(pulse);
+          this.targetRing.scale.setScalar(1 + 0.12 * Math.sin((beatSec - freezeAt) * 8));
           this.targetRing.rotation.set(0, (beatSec - freezeAt) * 1.6, 0);
           this.ringMat.color.setHex(0xff7d1a);
           this.ringMat.emissive.setHex(0xf26408);
@@ -738,69 +881,92 @@
         }
 
       } else if (beatIdx === 1) {
-        // BEAT 1: ATTACKER 1ST-PERSON 3D POV
-        topLeftLabel = `POV 01 · 공격자 시점 (${ep.attackerName || '상대 선수'})`;
+        // BEAT 1: ATTACKER 105° GOPRO HEADCAM 1ST-PERSON POV!
+        // Viewer IS Attacker (full-body Defender standing 1.9m ahead -> wrist clear -> explosive level-change shoot!)
+        topLeftLabel = `GOPRO POV 01 · 공격자 (${ep.attackerName || '상대 선수'})`;
         topLeftAccent = '#eb343a';
-        topRightLabel = '● REC · REALITY 3D POV';
+        topRightLabel = '● 105° HEADCAM · ATTACK';
         topRightBg = 'rgba(184, 30, 40, 0.94)';
-        povVignette = 'rgba(185, 22, 28, 0.40)';
+        povVignette = 'rgba(185, 22, 28, 0.32)';
         showPOVBrackets = true;
 
-        let defP, attP;
+        this.attacker.setVisible(false); // Replaced by crisp GoPro 1st-person viewmodel arms!
+        this.fpArms.group.visible = true;
+        this.fpArms.setTint(this.attPalette.main);
+
+        // Organic wrestling footwork head-bob (just like IeDM7r4ci80 & f_7gzRB6QTo!)
+        const bobX = Math.sin(beatSec * 5.2) * 0.045;
+        const bobY = Math.abs(Math.sin(beatSec * 5.2)) * 0.032;
+
+        let defP, camPos, camLook, fovNow;
         if (p < 0.42) {
+          // Phase 1: Full-body opponent circling head-to-toe in ultra-wide 100° GoPro view; left hand reaches & clears wrist!
           const k = smoothstep(p / 0.42);
-          defP = lerpPose(POSES.defStance(), POSES.defFlared(), k);
-          const a1 = POSES.attStance();
-          a1.pos[0] = 0.68; a1.shL = [-84, -26, 20]; a1.elL = -30;
-          attP = lerpPose(POSES.attStance(), a1, k);
-          hudTagText = 'OPEN TARGET · 팔꿈치 벌어짐!';
+          defP = lerpPose(POSES.defFacingWide(), POSES.defFlaredWide(), k);
+          defP.pos[2] = Math.sin(beatSec * 2.4) * 0.14;
+          camPos = new THREE.Vector3(lerp(0.98, 0.72, k) + bobX, 1.48 + bobY, defP.pos[2] * 0.4);
+          camLook = new THREE.Vector3(defP.pos[0], 1.02, defP.pos[2]);
+          fovNow = this.aspect === '9:16' ? 104 : 94;
+
+          // Active GoPro guard hands framing bottom-left & bottom-right (left hand snaps forward!)
+          const snap = Math.sin(k * Math.PI);
+          this.fpArms.pose(
+            [-0.28 + snap * 0.12, -0.22 + snap * 0.08, -0.02 - snap * 0.24], [8 + snap * 10, -14 - snap * 16, 12],
+            [0.30, -0.25 + Math.sin(beatSec * 6) * 0.02, -0.04], [6, 16, -10]
+          );
+          hudTagText = 'OPEN TARGET · 팔꿈치 벌어지며 몸통·다리 노출!';
           hudTagColor = '#f03a30';
-        } else if (p < 0.72) {
-          const k = easeInOutCubic((p - 0.42) / 0.30);
-          defP = POSES.defFlared();
-          attP = lerpPose(POSES.attStance(), POSES.attLevelDrop(), k);
-          hudTagText = 'LEVEL CHANGE · 다리 & 몸통 완전 노출!';
+        } else if (p < 0.70) {
+          // Phase 2: Explosive GoPro LEVEL CHANGE drop toward opponent's lead knee!
+          const k = easeInOutCubic((p - 0.42) / 0.28);
+          defP = POSES.defFlaredWide();
+          camPos = new THREE.Vector3(lerp(0.72, 0.28, k), lerp(1.48, 0.84, k), lerp(0.05, 0.02, k));
+          camLook = new THREE.Vector3(defP.pos[0], lerp(1.02, 0.66, k), 0.02);
+          fovNow = lerp(this.aspect === '9:16' ? 104 : 94, this.aspect === '9:16' ? 114 : 104, k);
+
+          // Hands drop & coil ready to shoot!
+          this.fpArms.pose(
+            [lerp(-0.28, -0.22, k), lerp(-0.22, -0.16, k), lerp(-0.04, -0.16, k)], [14, -10, 8],
+            [lerp(0.30, 0.22, k), lerp(-0.25, -0.16, k), lerp(-0.04, -0.16, k)], [14, 10, -8]
+          );
+          hudTagText = 'LEVEL CHANGE · 시야 급강하 → 앞다리 포착!';
           hudTagColor = '#f53226';
         } else {
-          const k = easeOutCubic((p - 0.72) / 0.28);
-          defP = POSES.defFlared();
-          defP.pos[0] = -0.68 - 0.18 * k;
-          defP.spinePitch = 14 - 22 * k;
-          attP = lerpPose(POSES.attLevelDrop(), POSES.attShootImpact(), k);
+          // Phase 3: BLAZING SINGLE-LEG DRIVE straight into opponent's leg!
+          const k = easeOutCubic((p - 0.70) / 0.30);
+          defP = POSES.defFlaredWide();
+          defP.pos[0] = -0.95 - 0.22 * k;
+          defP.spinePitch = 10 - 28 * k;
+          camPos = new THREE.Vector3(lerp(0.28, -0.34, k), lerp(0.84, 0.76, k), 0.02);
+          camLook = new THREE.Vector3(defP.pos[0], lerp(0.66, 0.78, k), 0.02);
+          fovNow = this.aspect === '9:16' ? 116 : 106;
+
+          // Both foreground arms lunge forward wrapping around Blue's leg!
+          this.fpArms.pose(
+            [lerp(-0.22, -0.14, k), -0.14, lerp(-0.16, -0.32, k)], [10, -24, 6],
+            [lerp(0.22, 0.14, k), -0.14, lerp(-0.16, -0.32, k)], [10, 24, -6]
+          );
           showSpeedLines = true;
-          speedStrength = clamp((p - 0.72) / 0.20, 0, 1);
-          hudTagText = '⚡ SINGLE-LEG SHOOT · 파고들기!';
+          speedStrength = clamp((p - 0.70) / 0.18, 0, 1);
+          hudTagText = '⚡ SINGLE-LEG SHOOT · 그대로 파고들기!';
           hudTagColor = '#fa421e';
           if (p > 0.84) {
-            shakeX = Math.sin(t * 70) * 8;
-            shakeY = Math.cos(t * 82) * 6;
+            shakeX = Math.sin(t * 75) * 9;
+            shakeY = Math.cos(t * 88) * 7;
             if (this.isPlaying && !this.playedBeatSfx['b1_hit']) {
               this.playedBeatSfx['b1_hit'] = true;
-              this.sfx.playBoom(0.20);
+              this.sfx.playBoom(0.22);
             }
           }
         }
+
         this.defender.applyPose(defP);
-        this.attacker.applyPose(attP);
-        this.attacker.root.updateMatrixWorld(true);
-
-        const swoop = easeOutCubic(beatSec / 0.55);
-        if (swoop > 0.68) this.attacker.setHeadVisible(false);
-
-        const eyeLocal = new THREE.Vector3(0, 0.05, 0.08);
-        const eyeWorld = this.attacker.eyeAnchor.localToWorld(eyeLocal.clone());
-        eyeWorld.x += Math.cos(beatSec * 3.1) * 0.014;
-        eyeWorld.y += Math.sin(beatSec * 4.5) * 0.016;
-        const lookY = p < 0.45 ? 1.08 : lerp(1.08, 0.62, smoothstep((p - 0.45) / 0.45));
-        const lookTarget = new THREE.Vector3(defP.pos[0], lookY, defP.pos[2]);
-        const prevPos = new THREE.Vector3(Math.sin(0.28) * 3.25, 1.72, Math.cos(0.28) * 3.25);
-
-        aimCamera(this.camera, prevPos.lerp(eyeWorld, swoop), new THREE.Vector3(0, 0.92, 0).lerp(lookTarget, swoop), 0);
-        this.camera.fov = lerp(46, p > 0.70 ? 82 : 72, swoop);
+        aimCamera(this.camera, camPos, camLook, Math.sin(beatSec * 3.5) * 2.5);
+        this.camera.fov = fovNow;
 
         if (p >= 0.22 && p < 0.88) {
           this.targetRing.visible = true;
-          this.targetRing.position.set(defP.pos[0] + 0.20, p > 0.48 ? 0.66 : 0.96, defP.pos[2] + 0.04);
+          this.targetRing.position.set(defP.pos[0] + 0.18, p > 0.45 ? 0.64 : 0.98, defP.pos[2] + 0.04);
           this.targetRing.scale.setScalar(1 + 0.14 * Math.sin(beatSec * 12));
           this.targetRing.rotation.set(0, deg(90), 0);
           this.ringMat.color.setHex(0xff2c26);
@@ -808,78 +974,106 @@
         }
 
       } else if (beatIdx === 2) {
-        // BEAT 2: DEFENDER 1ST-PERSON 3D POV (FAIL + MAT SLAM!)
-        topLeftLabel = `POV 02 · 방어자 시점 (${ep.defenderName || '30대 직장인'})`;
+        // BEAT 2: DEFENDER 105° GOPRO POV — OPPONENT LUNGES INTO LENS + VIOLENT CEILING-SPIN MAT SLAM!
+        // Directly mirrors f_7gzRB6QTo (Nickita Darii) + qpxmu95y9IA (레슬링왕_털형)!
+        topLeftLabel = `GOPRO POV 02 · 방어자 (${ep.defenderName || '30대 직장인'})`;
         topLeftAccent = '#3894fa';
-        topRightLabel = '⚠ REALITY · 방어 실패 시점';
+        topRightLabel = '⚠ 105° HEADCAM · FAIL';
         topRightBg = 'rgba(194, 92, 20, 0.94)';
-        povVignette = 'rgba(218, 56, 20, 0.40)';
+        povVignette = 'rgba(218, 56, 20, 0.34)';
         showPOVBrackets = true;
 
-        this.defender.setHeadVisible(false);
+        this.defender.setVisible(false);
+        this.fpArms.group.visible = true;
+        this.fpArms.setTint(this.defPalette.main);
 
-        let defP, attP, rollDeg = 0;
-        if (p < 0.56) {
-          const k = smoothstep(p / 0.56);
-          defP = lerpPose(POSES.defStance(), POSES.defFlared(), k);
-          attP = lerpPose(POSES.attStance(), POSES.attLevelDrop(), clamp(k * 1.1, 0, 1));
-          hudTagText = '⚠ WARNING · 힘으로 버티는 중 (시야 차단)';
+        const anxX = Math.sin(beatSec * 8.5) * 0.025;
+        const anxY = Math.cos(beatSec * 7.2) * 0.020;
+
+        let attP, camPos, camLook, rollDeg = 0, fovNow = this.aspect === '9:16' ? 105 : 95;
+        if (p < 0.48) {
+          // Phase 1: Full-body opponent staring straight into your GoPro lens, feinting & coiling down!
+          const k = smoothstep(p / 0.48);
+          attP = lerpPose(POSES.attFacingWide(), POSES.attLevelDropWide(), k);
+          attP.pos[2] = Math.sin(beatSec * 3.8) * 0.12;
+          camPos = new THREE.Vector3(-0.98 + anxX, 1.50 + anxY, 0);
+          camLook = new THREE.Vector3(attP.pos[0], lerp(1.16, 0.90, k), attP.pos[2]);
+
+          // Viewer's own panicked arms flared wide at edges (mistake!)
+          this.fpArms.pose(
+            [-0.32 - k * 0.06, -0.20, -0.08], [6, -6, 16],
+            [0.32 + k * 0.06, -0.20, -0.08], [6, 6, -16]
+          );
+          hudTagText = '⚠ WARNING · 힘으로 버티는 중 (상대 레벨 체인지!)';
           hudTagColor = '#f0761a';
-        } else if (p < 0.78) {
-          const k = easeInOutCubic((p - 0.56) / 0.22);
-          defP = POSES.defFlared();
-          attP = lerpPose(POSES.attLevelDrop(), POSES.attShootImpact(), k);
+        } else if (p < 0.72) {
+          // Phase 2: TERRIFYING CLOSE-UP — Opponent's head & shoulders rocket right into your lens!
+          const k = easeInOutCubic((p - 0.48) / 0.24);
+          attP = lerpPose(POSES.attLevelDropWide(), POSES.attLungeIntoLens(), k);
+          camPos = new THREE.Vector3(-0.98, lerp(1.50, 1.28, k), 0);
+          camLook = new THREE.Vector3(attP.pos[0], lerp(0.90, 0.98, k), 0.02);
+          fovNow = lerp(this.aspect === '9:16' ? 105 : 95, this.aspect === '9:16' ? 116 : 106, k);
+          rollDeg = lerp(0, 18, k);
+
+          // Arms thrown up in panic as impact hits!
+          this.fpArms.pose(
+            [-0.30, lerp(-0.20, -0.04, k), -0.10], [28 * k, -14, 22],
+            [0.30, lerp(-0.20, -0.04, k), -0.10], [28 * k, 14, -22]
+          );
           showSpeedLines = true;
-          speedStrength = k * 0.85;
-          rollDeg = lerp(0, 16, k);
-          hudTagText = '⚠ DANGER · 무게중심 붕괴!';
+          speedStrength = k * 0.92;
+          hudTagText = '⚠ DANGER · 정면 돌파 허용!';
           hudTagColor = '#f02929';
         } else {
-          const k = easeOutCubic((p - 0.78) / 0.22);
-          defP = lerpPose(POSES.defFlared(), POSES.defSlammed(), clamp(k * 1.25, 0, 1));
-          attP = POSES.attShootImpact();
-          attP.pos[0] = -0.08 - 0.28 * k;
-          rollDeg = lerp(16, 46, clamp(k * 1.3, 0, 1));
-          const decay = Math.max(0, 1 - (p - 0.78) / 0.14);
-          shakeX = Math.sin(t * 92) * 14 * decay;
-          shakeY = Math.cos(t * 105) * 12 * decay;
-          flashAlpha = decay * 0.30;
+          // Phase 3: MAT SLAM + CEILING SPIN + GRAYSCALE TUNNEL-VISION (Exact f_7gzRB6QTo impact!)
+          const k = easeOutCubic((p - 0.72) / 0.28);
+          attP = POSES.attLungeIntoLens();
+          attP.pos[0] = -0.52 - 0.18 * k;
+          camPos = new THREE.Vector3(lerp(-0.98, -1.55, k), lerp(1.28, 0.34, k), lerp(0, 0.28, k));
+          // Look tilts up past the opponent toward the spinning gym fluorescent ceiling lights!
+          camLook = new THREE.Vector3(attP.pos[0] + 0.15, lerp(0.98, 2.35, k), lerp(0, -0.35, k));
+          rollDeg = lerp(18, 76, clamp(k * 1.25, 0, 1));
+          fovNow = this.aspect === '9:16' ? 115 : 105;
+
+          this.fpArms.pose(
+            [-0.24, 0.04, -0.16], [42, -20, 32],
+            [0.24, 0.04, -0.16], [42, 20, -32]
+          );
+          koTunnelStrength = clamp(k * 1.2, 0, 0.95);
+          const decay = Math.max(0, 1 - (p - 0.72) / 0.14);
+          shakeX = Math.sin(t * 95) * 16 * decay;
+          shakeY = Math.cos(t * 108) * 14 * decay;
+          flashAlpha = decay * 0.38;
           hudTagText = '💥 3초 컷 · 매트에 그대로 꽂힘!';
           hudTagColor = '#e01e24';
           forcedAvatar = 'shock';
           if (this.isPlaying && !this.playedBeatSfx['b2_slam']) {
             this.playedBeatSfx['b2_slam'] = true;
-            this.sfx.playBoom(0.32);
+            this.sfx.playBoom(0.34);
           }
         }
-        if (p >= 0.70) forcedAvatar = 'shock';
+        if (p >= 0.66) forcedAvatar = 'shock';
 
-        this.defender.applyPose(defP);
         this.attacker.applyPose(attP);
-        this.defender.root.updateMatrixWorld(true);
-
-        const eyeWorld = this.defender.eyeAnchor.localToWorld(new THREE.Vector3(0, 0.06, 0.15));
-        eyeWorld.x += Math.sin(beatSec * 9) * 0.012;
-        eyeWorld.y = Math.max(0.32, eyeWorld.y + Math.cos(beatSec * 7.5) * 0.012);
-        aimCamera(this.camera, eyeWorld, new THREE.Vector3(attP.pos[0], p >= 0.78 ? 0.46 : 0.96, attP.pos[2]), rollDeg);
-        this.camera.fov = p >= 0.78 ? 78 : 70;
+        aimCamera(this.camera, camPos, camLook, rollDeg);
+        this.camera.fov = fovNow;
 
       } else if (beatIdx === 3) {
-        // BEAT 3: VHS REWIND (first 0.95s) -> WHAT IF 3D COUNTER POV!
-        this.defender.setHeadVisible(false);
+        // BEAT 3: VHS REWIND -> WHAT IF 105° GOPRO COUNTER POV!
+        this.defender.setVisible(false);
+        this.fpArms.group.visible = true;
+        this.fpArms.setTint(this.defPalette.main);
         const rewindDur = Math.min(0.95, dur * 0.14);
 
         if (beatSec < rewindDur) {
           const k = smoothstep(beatSec / rewindDur);
-          const defP = lerpPose(POSES.defSlammed(), POSES.defStance(), k);
-          const attP = lerpPose(POSES.attShootImpact(), POSES.attStance(), k);
-          this.defender.applyPose(defP);
+          const attP = lerpPose(POSES.attLungeIntoLens(), POSES.attFacingWide(), k);
           this.attacker.applyPose(attP);
-          this.defender.root.updateMatrixWorld(true);
-          const eyeWorld = this.defender.eyeAnchor.localToWorld(new THREE.Vector3(0, 0.06, 0.15));
-          eyeWorld.y = Math.max(0.34, eyeWorld.y);
-          aimCamera(this.camera, eyeWorld, new THREE.Vector3(attP.pos[0], lerp(0.48, 1.02, k), attP.pos[2]), lerp(46, 0, k));
-          this.camera.fov = 72;
+          const camPos = new THREE.Vector3(lerp(-1.55, -0.98, k), lerp(0.34, 1.48, k), lerp(0.28, 0, k));
+          const camLook = new THREE.Vector3(attP.pos[0], lerp(2.35, 1.12, k), lerp(-0.35, 0, k));
+          aimCamera(this.camera, camPos, camLook, lerp(76, 0, k));
+          this.camera.fov = this.aspect === '9:16' ? 108 : 98;
+          this.fpArms.pose([-0.30, -0.18, -0.06], [8, -10, 12], [0.30, -0.18, -0.06], [8, 10, -12]);
 
           topLeftLabel = '⏪ REWIND · 시점 되감기';
           topLeftAccent = '#24e0fa';
@@ -894,62 +1088,81 @@
           const dt = beatSec - rewindDur;
           const cp = clamp(dt / Math.max(0.1, dur - rewindDur), 0, 1);
 
-          topLeftLabel = '⚡ WHAT IF · 3D 반격 POV (방어자)';
+          topLeftLabel = '⚡ WHAT IF · 105° 반격 POV';
           topLeftAccent = '#1ae0fa';
-          topRightLabel = '⚡ WHAT IF · 반격 성공 분기';
+          topRightLabel = '⚡ WHAT IF · 반격 성공';
           topRightBg = 'rgba(14, 142, 178, 0.95)';
           povVignette = 'rgba(14, 184, 235, 0.28)';
           showPOVBrackets = true;
-          flashAlpha = Math.max(0, 1 - dt / 0.24) * 0.34;
+          flashAlpha = Math.max(0, 1 - dt / 0.24) * 0.32;
           if (this.isPlaying && !this.playedBeatSfx['b3_chime']) {
             this.playedBeatSfx['b3_chime'] = true;
             this.sfx.playCyanChime(0.12);
           }
 
-          let defP, attP;
+          let attP, camPos, camLook, rollDeg = 0;
+          const fovBase = this.aspect === '9:16' ? 105 : 96;
+
           if (cp < 0.30) {
+            // ① Right elbow snaps TIGHT inward breaking Red's grip!
             const k = smoothstep(cp / 0.30);
-            defP = lerpPose(POSES.defStance(), POSES.defElbowTuck(), k);
-            attP = POSES.attStance();
-            hudTagText = '① 팔꿈치 닫기 · 손목 압박 해제!';
+            attP = POSES.attFacingWide();
+            camPos = new THREE.Vector3(lerp(-0.98, -0.82, k), lerp(1.48, 1.38, k), lerp(0, 0.12, k));
+            camLook = new THREE.Vector3(attP.pos[0], 1.12, 0);
+            this.fpArms.pose(
+              [-0.28, -0.20, -0.06], [10, -12, 10],
+              [lerp(0.34, 0.16, k), lerp(-0.20, -0.26, k), lerp(-0.08, 0.04, k)], [-10, 26 * k, -18]
+            );
+            hudTagText = '① 팔꿈치 닫기 · 손목 압박 즉시 해제!';
             hudTagColor = '#14addb';
           } else if (cp < 0.66) {
+            // ② BLAZING LATERAL STEP-OUT ARC around Red's flank + DEEP LEFT UNDERHOOK LIFT!
             const k = easeInOutCubic((cp - 0.30) / 0.36);
-            defP = lerpPose(POSES.defElbowTuck(), POSES.defStepOutUnderhook(), k);
-            attP = lerpPose(POSES.attStance(), POSES.attOffBalance(), k);
+            attP = lerpPose(POSES.attFacingWide(), POSES.attOffBalance(), k);
+            // Whole gym whips sideways in ultra-wide 105° as you circle off-line!
+            camPos = new THREE.Vector3(lerp(-0.82, -0.28, k), 1.40 + Math.sin(dt * 6) * 0.02, lerp(0.12, 0.96, k));
+            camLook = new THREE.Vector3(attP.pos[0], 1.16, attP.pos[2]);
+            rollDeg = -Math.sin(k * Math.PI) * 9;
+            // Left arm thrusts forward & UP in deep underhook!
+            this.fpArms.pose(
+              [lerp(-0.28, -0.14, k), lerp(-0.20, -0.06, k), lerp(-0.06, -0.26, k)], [24 * k, -22, 14],
+              [0.24, -0.22, -0.08], [8, 18, -12]
+            );
             this.counterArc.visible = true;
             hudTagText = '② 스텝 아웃 + 언더훅 · 상대 어깨 리프트!';
             hudTagColor = '#14c2e0';
           } else {
+            // ③ FOREHEAD DRIVE -> OPPONENT COLLAPSES TO MAT IN FRONT OF YOUR EYES!
             const k = easeOutCubic((cp - 0.66) / 0.34);
-            defP = lerpPose(POSES.defStepOutUnderhook(), POSES.defDominantFinish(), k);
             attP = lerpPose(POSES.attOffBalance(), POSES.attSnappedDown(), k);
+            camPos = new THREE.Vector3(lerp(-0.28, -0.05, k), lerp(1.40, 1.32, k), lerp(0.96, 0.72, k));
+            camLook = new THREE.Vector3(attP.pos[0], lerp(1.16, 0.56, k), attP.pos[2]);
+            this.fpArms.pose(
+              [-0.22, lerp(-0.06, -0.18, k), lerp(-0.26, -0.18, k)], [-8 * k, -16, 10],
+              [0.22, -0.20, -0.16], [-6 * k, 16, -10]
+            );
             this.counterArc.visible = true;
             showSpeedLines = true;
-            speedStrength = (1 - k) * 0.50;
+            speedStrength = (1 - k) * 0.55;
             hudTagText = '③ 이마 압박 · 상대 중심 완전 붕괴! ✅';
             hudTagColor = '#19c77a';
             if (cp > 0.78 && cp < 0.92) {
-              shakeX = Math.sin(t * 68) * 4;
-              shakeY = Math.cos(t * 74) * 3;
+              shakeX = Math.sin(t * 68) * 5;
+              shakeY = Math.cos(t * 74) * 4;
             }
           }
-          this.defender.applyPose(defP);
+
           this.attacker.applyPose(attP);
-          this.defender.root.updateMatrixWorld(true);
+          aimCamera(this.camera, camPos, camLook, rollDeg);
+          this.camera.fov = fovBase;
 
           this.targetRing.visible = true;
-          this.targetRing.position.set(attP.pos[0] - 0.14, cp > 0.66 ? 0.72 : 1.12, attP.pos[2] + 0.10);
+          this.targetRing.position.set(attP.pos[0] - 0.10, cp > 0.66 ? 0.66 : 1.12, attP.pos[2] + 0.10);
           this.targetRing.scale.setScalar(1 + 0.12 * Math.sin(dt * 10));
           this.targetRing.rotation.set(0, dt * 2.2, 0);
           this.ringMat.color.setHex(0x1eeaff);
           this.ringMat.emissive.setHex(0x12d6fa);
-
-          const eyeWorld = this.defender.eyeAnchor.localToWorld(new THREE.Vector3(0, 0.06, 0.10));
-          eyeWorld.y += Math.sin(dt * 5) * 0.014;
-          aimCamera(this.camera, eyeWorld, new THREE.Vector3(attP.pos[0], cp > 0.68 ? 0.56 : 1.06, attP.pos[2]), 0);
-          this.camera.fov = 72;
-          if (cp > 0.45) forcedAvatar = 'flash';
+          if (cp > 0.44) forcedAvatar = 'flash';
         }
 
       } else {
@@ -971,28 +1184,41 @@
 
       this.camera.updateProjectionMatrix();
 
-      // 1) Draw Base Layer: Either real uploaded video OR live Three.js 3D WebGL frame!
+      // 1) Draw Base Layer (Real uploaded video OR live Three.js GoPro 3D frame!)
       const g = this.g;
-      g.fillStyle = '#070b14';
+      g.fillStyle = '#0c1220';
       g.fillRect(0, 0, this.w, this.h);
 
+      g.save();
+      // Apply f_7gzRB6QTo-style dramatic grayscale + contrast impact filter during defender slam!
+      if (koTunnelStrength > 0.05) {
+        g.filter = `grayscale(${Math.round(koTunnelStrength * 92)}%) contrast(${Math.round(100 + koTunnelStrength * 26)}%)`;
+      }
       if (backingVideo && !showVhsGlitch) {
-        // Aspect-fill crop real video cleanly
         const vw = backingVideo.videoWidth || this.w;
         const vh = backingVideo.videoHeight || this.h;
         const scale = Math.max(this.w / vw, this.h / vh);
         const dw = vw * scale, dh = vh * scale;
-        const dx = (this.w - dw) / 2 + shakeX;
-        const dy = (this.h - dh) / 2 + shakeY;
-        g.drawImage(backingVideo, dx, dy, dw, dh);
+        g.drawImage(backingVideo, (this.w - dw) / 2 + shakeX, (this.h - dh) / 2 + shakeY, dw, dh);
       } else {
         this.renderer.render(this.scene, this.camera);
         g.drawImage(this.glCanvas, shakeX, shakeY, this.w, this.h);
       }
+      g.restore();
 
-      // 2) POV Vignette & Brackets
+      // Dramatic tunnel-vision blackout vignette during defender mat slam (like f_7gzRB6QTo!)
+      if (koTunnelStrength > 0.05) {
+        const tg = g.createRadialGradient(this.w / 2, this.h / 2, Math.min(this.w, this.h) * 0.16, this.w / 2, this.h / 2, Math.max(this.w, this.h) * 0.58);
+        tg.addColorStop(0, 'rgba(0,0,0,0)');
+        tg.addColorStop(0.65, `rgba(0,0,0,${(0.45 * koTunnelStrength).toFixed(2)})`);
+        tg.addColorStop(1, `rgba(0,0,0,${(0.88 * koTunnelStrength).toFixed(2)})`);
+        g.fillStyle = tg;
+        g.fillRect(0, 0, this.w, this.h);
+      }
+
+      // 2) POV Vignette & Action-Cam Brackets
       if (povVignette) {
-        const rg = g.createRadialGradient(this.w / 2, this.h / 2, Math.min(this.w, this.h) * 0.28, this.w / 2, this.h / 2, Math.max(this.w, this.h) * 0.62);
+        const rg = g.createRadialGradient(this.w / 2, this.h / 2, Math.min(this.w, this.h) * 0.30, this.w / 2, this.h / 2, Math.max(this.w, this.h) * 0.64);
         rg.addColorStop(0, 'rgba(0,0,0,0)');
         rg.addColorStop(1, povVignette);
         g.fillStyle = rg;
@@ -1014,11 +1240,11 @@
 
       // 3) Speed lines
       if (showSpeedLines && speedStrength > 0.05) {
-        g.strokeStyle = `rgba(255,255,255,${(0.24 * speedStrength).toFixed(2)})`;
-        g.lineWidth = 2;
-        for (let i = 0; i < 24; i++) {
-          const ang = (i / 24) * Math.PI * 2 + t * 1.4;
-          const r1 = Math.min(this.w, this.h) * 0.36 + Math.sin(i * 3.7 + t * 20) * 35;
+        g.strokeStyle = `rgba(255,255,255,${(0.28 * speedStrength).toFixed(2)})`;
+        g.lineWidth = 2.2;
+        for (let i = 0; i < 28; i++) {
+          const ang = (i / 28) * Math.PI * 2 + t * 1.6;
+          const r1 = Math.min(this.w, this.h) * 0.34 + Math.sin(i * 3.7 + t * 20) * 35;
           const r2 = Math.max(this.w, this.h) * 0.72;
           g.beginPath();
           g.moveTo(this.w / 2 + Math.cos(ang) * r1, this.h / 2 + Math.sin(ang) * r1);
@@ -1045,13 +1271,12 @@
         g.fillText('⏪ REWIND · WHAT IF?', this.w / 2, this.h / 2);
       }
 
-      // 5) Beat 0 FREEZE Tactical Callout (3D-tracked when 3D is active!)
+      // 5) Beat 0 FREEZE Tactical Callout
       if (showFreezeCallout) {
         const pDef = backingVideo ? { x: this.w * 0.36, y: this.h * 0.36 } : this.projectToCanvas(new THREE.Vector3(-0.72, 1.56, 0));
         const pAtt = backingVideo ? { x: this.w * 0.64, y: this.h * 0.36 } : this.projectToCanvas(new THREE.Vector3(0.72, 1.56, 0));
         const pWrist = backingVideo ? { x: this.w * 0.50, y: this.h * 0.50 } : this.projectToCanvas(new THREE.Vector3(0, 1.04, 0.04));
 
-        // Player badges
         const tw = 148, th = 28;
         drawRoundRect(g, pDef.x - tw / 2, pDef.y - 36, tw, th, 8, 'rgba(34, 110, 240, 0.94)', null);
         g.font = '700 13.5px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
@@ -1062,7 +1287,6 @@
         g.fillStyle = '#fff';
         g.fillText((ep.attackerName || '공격자').split('(')[0].trim(), pAtt.x, pAtt.y - 22);
 
-        // Yellow tactical callout box + arrow
         const bw = Math.min(430, this.w - 48), bh = 68;
         const bx = clamp(pWrist.x - bw / 2, 24, this.w - bw - 24);
         const by = this.aspect === '16:9' ? 86 : 150;
@@ -1075,7 +1299,6 @@
         const shortAlt = (ep.altOutcome || '').length > 34 ? ep.altOutcome.slice(0, 34) + '…' : ep.altOutcome;
         g.fillText(shortAlt || sc.headline, bx + bw / 2, by + 48);
 
-        // Yellow Arrow pointing down to wrist/contact zone
         const arrowX = pWrist.x;
         const tipY = Math.max(by + bh + 28, pWrist.y - 34);
         g.strokeStyle = '#fac738';
@@ -1089,10 +1312,10 @@
 
       // 6) Mid-Top Tactical Pill Tag
       if (hudTagText) {
-        const tw = Math.min(440, this.w - 48), th = 38;
+        const tw = Math.min(450, this.w - 48), th = 38;
         const ty = this.aspect === '16:9' ? 76 : 128;
         drawRoundRect(g, this.w / 2 - tw / 2, ty, tw, th, 19, 'rgba(12, 20, 36, 0.90)', hudTagColor, 2.2);
-        g.font = '700 16px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
+        g.font = '700 15.5px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
         g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
         g.fillText(hudTagText, this.w / 2, ty + th / 2);
       }
@@ -1100,9 +1323,7 @@
       // 7) Beat 4 3-Step Checklist
       if (beatIdx === 4) {
         const steps = ['① 팔꿈치 닫기', '② 스텝 아웃', '③ 반격 완성'];
-        const pw = this.aspect === '16:9' ? 196 : 196;
-        const ph = 40;
-        const gap = 14;
+        const pw = 196, ph = 40, gap = 14;
         const totW = pw * 3 + gap * 2;
         const sx = (this.w - totW) / 2 - (this.aspect === '16:9' ? 40 : 0);
         const sy = this.aspect === '16:9' ? 86 : 148;
@@ -1121,20 +1342,20 @@
       }
 
       // 8) Top-Left & Top-Right Broadcast HUD Badges
-      const tlW = this.aspect === '16:9' ? 350 : 310;
+      const tlW = this.aspect === '16:9' ? 355 : 315;
       drawRoundRect(g, 24, 22, tlW, 40, 10, 'rgba(14, 22, 40, 0.90)', topLeftAccent, 2);
       drawRoundRect(g, 34, 31, 5, 22, 2.5, topLeftAccent, null);
       g.font = '700 14.5px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
       g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle';
-      g.fillText(topLeftLabel.slice(0, 28), 48, 42);
+      g.fillText(topLeftLabel.slice(0, 29), 48, 42);
 
       const trW = this.aspect === '16:9' ? 236 : 210;
       drawRoundRect(g, this.w - trW - 24, 22, trW, 40, 20, topRightBg, null);
-      g.font = '700 14px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
+      g.font = '700 13.5px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
       g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText(topRightLabel, this.w - trW / 2 - 24, 42);
 
-      // 9) Subtitle / Speech Bubble + Mandu-gwi v5 Avatar!
+      // 9) Subtitle / Speech Bubble + Mandu-gwi v5 Avatar
       const rms = this.getVoiceRms(t);
       const isTalking = rms > 0.16;
 
@@ -1163,7 +1384,6 @@
           g.fillText(`"${lines[0]}"`, subX + subW / 2, subY + 46);
         }
       } else {
-        // 9:16 Shorts Bold Headline + Caption Card
         const cardW = this.showAvatar ? 460 : 656;
         const cardX = 28, cardY = this.h - 245, cardH = 190;
         drawRoundRect(g, cardX, cardY, cardW, cardH, 16, 'rgba(10, 14, 26, 0.88)', topLeftAccent, 2.2);
@@ -1194,7 +1414,6 @@
         const avX = this.w - avSize - 18;
         const avY = (this.aspect === '16:9' ? this.h - avSize - 88 : this.h - avSize - 82) - bounce;
 
-        // Ambient glow behind Mandu-gwi
         const glowCol = forcedAvatar === 'shock' ? 'rgba(255,56,46,0.36)' : (beatIdx === 3 ? 'rgba(28,230,255,0.30)' : 'rgba(255,142,40,0.26)');
         const grd = g.createRadialGradient(avX + avSize / 2, avY + avSize * 0.5, 14, avX + avSize / 2, avY + avSize * 0.5, avSize * 0.58);
         grd.addColorStop(0, glowCol);
@@ -1206,7 +1425,6 @@
           g.drawImage(spr, avX, avY, avSize, avSize);
         }
 
-        // "만두귀 대리 해설석 LIVE" pill + audio-reactive equalizer
         const pillW = this.aspect === '16:9' ? 224 : 204;
         const pillH = 34;
         const pillX = this.w - pillW - 22;
@@ -1222,7 +1440,7 @@
         g.fillText('만두귀 대리 해설석 LIVE', pillX + 50, pillY + pillH / 2);
       }
 
-      // 11) Bottom Player Bar (16:9 Broadcast Mode)
+      // 11) Bottom Player Bar (16:9)
       if (this.aspect === '16:9') {
         g.fillStyle = 'rgba(8, 10, 18, 0.95)';
         g.fillRect(0, this.h - 42, this.w, 42);
@@ -1238,12 +1456,11 @@
         const fmt = (sec) => `0:${String(Math.floor(sec)).padStart(2, '0')}`;
         g.font = '600 13px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
         g.fillStyle = '#d8e0ef'; g.textAlign = 'left'; g.textBaseline = 'middle';
-        g.fillText(`▶   ${fmt(totalElapsedSec)} / ${fmt(totalDurSec)}  ·  3D POV + 1:1 정밀 복기`, 24, this.h - 20);
+        g.fillText(`▶   ${fmt(totalElapsedSec)} / ${fmt(totalDurSec)}  ·  105° GoPro 3D POV + 1:1 정밀 복기`, 24, this.h - 20);
         g.fillStyle = '#9aa8c4'; g.textAlign = 'right';
         g.fillText('MAT STORY @matstoryhq   CC  ⚙  HD 3D', this.w - 24, this.h - 20);
       }
 
-      // 12) Impact Flash
       if (flashAlpha > 0.01) {
         g.fillStyle = `rgba(255,255,255,${flashAlpha.toFixed(3)})`;
         g.fillRect(0, 0, this.w, this.h);
@@ -1281,7 +1498,6 @@
       this.rafId = requestAnimationFrame(tick);
     }
 
-    // Idle gentle animation when paused on a single beat
     renderStaticBeat(beatIdx, sampleFraction = 0.52) {
       this.beatIndex = beatIdx;
       this.beatTime = 0;
@@ -1300,7 +1516,6 @@
       this.rafId = null;
     }
 
-    // Record either full 5-beat composite OR a single beat directly in the browser!
     async recordVideo({ singleBeatIdx = null, onProgress = null } = {}) {
       if (!this.episode) throw new Error('에피소드가 없습니다.');
       if (typeof MediaRecorder === 'undefined') throw new Error('이 브라우저는 MediaRecorder 녹화를 지원하지 않습니다.');
@@ -1309,7 +1524,6 @@
       this.sfx.ensure();
 
       const stream = this.canvas.captureStream(30);
-      // Mix WebAudio SFX stream if available
       if (this.sfx.dest) {
         this.sfx.dest.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr));
       }

@@ -206,7 +206,7 @@
             cameraStyle: '1st-Person Headcam',
             why: '방어자의 팔꿈치가 벌어지며 몸통·앞다리가 훤히 열리는 공격자 시선입니다.',
             i2vPrompt:
-              "Photorealistic 3D first-person POV wrestling footage from the attacking wrestler's eyes (red singlet). The viewer pulls the blue-singlet opponent's wrist wide, exposing the ribs and lead leg, then drops level sharply and shoots into a single-leg takedown. Dramatic arena spotlights, crisp realism."
+              "Ultra-wide 105-degree GoPro headcam first-person POV wrestling footage inside a bright wrestling gym (blue & orange Olympic mat, overhead fluorescent ceiling lights). Viewer's own taped hands and muscular forearms frame the bottom-left and bottom-right in an active guard while facing the full-body blue-singlet opponent head-to-toe 1.8m away. Left hand snaps the opponent's wrist wide, camera drops violently in an explosive level change and shoots forward into the opponent's lead leg with handheld footwork bounce, raw action-cam realism, zero morphing."
           },
           defender_fail: {
             title: '방어자 실패 3D 시점 (현실)',
@@ -215,7 +215,7 @@
             cameraStyle: '1st-Person Headcam',
             why: '당황해서 팔을 뻗고 힘으로 버티다 3초 만에 매트에 꽂히는 체감 시점입니다.',
             i2vPrompt:
-              "Photorealistic 3D first-person POV wrestling footage from the defending wrestler's eyes (blue singlet). Viewer stiff-arms nervously as the red-singlet attacker drops low and explodes straight into the lens, tilting the camera violently sideways onto the wrestling mat."
+              "Ultra-wide 105-degree GoPro headcam first-person POV wrestling footage inside a bright wrestling gym from the defending wrestler's eyes. Viewer's own forearms frame the bottom corners nervously while facing the full-body red-singlet attacker head-to-toe on the blue mat. The attacker drops low and lunges straight into the lens filling the frame, triggering a violent 80-degree camera tilt backward toward the overhead fluorescent gym ceiling lights and crashing onto the mat with dramatic tunnel-vision impact blur."
           },
           whatif_branch: {
             title: 'WHAT-IF 반격 3D 분기 (가상)',
@@ -224,7 +224,7 @@
             cameraStyle: '1st-Person Headcam',
             why: '팔꿈치 닫기 → 스텝 아웃 → 언더훅 + 이마 압박으로 상대를 무너뜨리는 반격입니다.',
             i2vPrompt:
-              "Photorealistic 3D first-person POV wrestling footage from the defending wrestler's eyes (blue singlet). Viewer tucks the right elbow tight to ribs, executes a crisp lateral step-out around the red-singlet opponent, digs a deep left underhook lifting the shoulder, and drives forehead pressure collapsing the opponent onto the mat."
+              "Ultra-wide 105-degree GoPro headcam first-person POV wrestling footage inside a bright wrestling gym from the defending wrestler's eyes. Viewer's own right forearm snaps tight to ribs breaking the grip, the wide-angle camera whips rapidly in a lateral step-out circling the red-singlet opponent's flank while the viewer's left arm thrusts upward in a deep underhook lift, driving forward and collapsing the opponent face-down onto the blue mat. Authentic GoPro action-cam motion, crisp physics."
           }
         },
         audio: {
