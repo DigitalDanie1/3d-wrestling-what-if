@@ -6,7 +6,7 @@
     { id: 'script', num: '02', title: '실제 vs What-If 대본' },
     { id: 'render', num: '03', title: '3D POV 렌더 스튜디오' },
     { id: 'audio', num: '04', title: '보이스오버 & 효과음' },
-    { id: 'export', num: '05', title: '9:16 미리보기 & 내보내기' }
+    { id: 'export', num: '05', title: '3D 미리보기 & 내보내기' }
   ];
 
   const STAGE_IO_GUIDE = {
@@ -56,12 +56,12 @@
     },
     export: {
       inputs: [
-        '<strong>9:16 쇼츠 최종 검수</strong>: 1·3단계에서 올린 영상 4종과 2단계 자막을 <strong>▶ 5비트 연속 재생</strong>으로 확인',
-        '<strong>최종 완료 체크</strong>: 이상 없을 시 하단 최종 사인오프 체크'
+        '<strong>비율 & 만두귀 대리 설정</strong>: <strong>16:9 롱폼 복기</strong> 또는 <strong>9:16 쇼츠</strong> 선택 + 우측 하단 <strong>만두귀 대리 해설석 LIVE</strong> ON/OFF',
+        '<strong>▶ 5비트 연속 재생 검수</strong>: 실제 경기 클립·외부 AI 영상이 없으면 <strong>내장 3D 전술 엔진(₩0)</strong>이 공격자/방어자/반격 POV를 실시간 렌더링'
       ],
       outputs: [
-        '<strong>FFmpeg 자동 합본 스크립트 (.sh)</strong>: 4개 MP4를 1080×1920 9:16 쇼츠 1개로 자동 결합',
-        '<strong>유튜브 업로드 킷 (.md)</strong>: 제목·설명란·해시태그·타임라인 완제품 + <strong>에피소드 명세 (.json)</strong>'
+        '<strong>브라우저 원클릭 영상 녹화 · 다운로드</strong>: 외부 프로그램 없이 3D POV + 만두귀 대리 + 자막 + 효과음 합체 영상을 바로 저장',
+        '<strong>FFmpeg 합본 스크립트 (.sh)</strong> (16:9 / 9:16 자동 대응) + <strong>유튜브 업로드 킷 (.md)</strong> + <strong>명세 (.json)</strong>'
       ]
     }
   };
@@ -122,6 +122,117 @@
 
   function createStarterEpisodes() {
     return [
+      {
+        id: 'ms-01',
+        code: 'MAT STORY #01',
+        title: '30대 직장인 손목 잡힘 · 3초 컷 탈출 1:1 복기',
+        whatIfQuestion: '상대 손목에 잡힌 순간 힘으로 버티지 않고 팔꿈치를 닫고 스텝 아웃했다면?',
+        event: 'MAT STORY · 생활체육 1:1 정밀 복기',
+        youtubeUrl: '',
+        startTime: '00:00',
+        endTime: '00:12',
+        attackerName: '상대 선수',
+        attackerSinglet: '빨간색 싱글렛',
+        defenderName: '시청자 (루키부)',
+        defenderSinglet: '파란색 싱글렛',
+        realOutcome: '손목 잡힌 상태에서 팔꿈치가 벌어지며 힘으로 버티다 3초 만에 싱글렉 허용',
+        altOutcome: '팔꿈치 닫기 → 옆으로 스텝 아웃 + 언더훅 리프트 → 이마 압박으로 중심 붕괴',
+        tasks: {
+          sourceClipReady: true,
+          whatIfLocked: true,
+          scriptApproved: true,
+          attackerFramesReady: true,
+          attackerVideoReady: true,
+          defenderFramesReady: true,
+          defenderVideoReady: true,
+          whatIfFramesReady: true,
+          whatIfVideoReady: true,
+          narrationReady: false,
+          sfxReady: true,
+          exported: false
+        },
+        scenes: [
+          {
+            id: 'w1',
+            code: '01 · FREEZE 전술 분석',
+            branch: 'match',
+            source: 'source_clip.mp4',
+            durationSec: 6,
+            headline: '승부처 디테일 ① 언더훅 & 머리 위치',
+            narration: '자, 여기서 상대 손목 잡힌 거 보이시죠? 30대 직장인은 여기서 힘으로 버티면 3초 만에 깔립니다!'
+          },
+          {
+            id: 'w2',
+            code: '02 · 현실 · 공격자 3D POV',
+            branch: 'reality',
+            source: 'pov_attacker_3d.mp4',
+            durationSec: 7,
+            headline: '공격자 시점: 팔꿈치 벌어지자 빈틈 노출',
+            narration: '먼저 공격자 시점으로 들어가 볼게요. 상대 팔꿈치가 벌어지자마자 다리랑 몸통이 훤히 열려 보이거든요. 그대로 파고듭니다!'
+          },
+          {
+            id: 'w3',
+            code: '03 · 현실 · 방어자 실패 3D POV',
+            branch: 'reality',
+            source: 'pov_defender_fail.mp4',
+            durationSec: 7,
+            headline: '방어자 시점: 힘으로 버티다 3초 컷',
+            narration: '이번엔 방어자, 내 시점입니다. 손목 잡히고 당황해서 힘으로 버티는 순간, 시야가 꽉 막히면서 그대로 매트에 꽂힙니다!'
+          },
+          {
+            id: 'w4',
+            code: '04 · WHAT IF · 3D 반격 분기',
+            branch: 'whatif',
+            source: 'whatif_counter_3d.mp4',
+            durationSec: 9,
+            headline: 'WHAT IF · 팔꿈치 닫기 + 스텝 아웃 + 언더훅',
+            narration: '잠깐, 되감아 볼게요! 만약 여기서 팔꿈치를 딱 닫고 옆으로 스텝 아웃하면서 언더훅을 파고 이마를 꽂았다면? 상대 중심이 바로 무너집니다!'
+          },
+          {
+            id: 'w5',
+            code: '05 · 3D 리플레이 & 핵심 요약',
+            branch: 'match',
+            source: 'source_clip.mp4',
+            durationSec: 6,
+            headline: '① 팔꿈치 닫기 · ② 스텝 아웃 · ③ 이마 압박',
+            narration: '기억하세요. 팔꿈치 닫기, 스텝 아웃, 이마 압박. 퇴근 후 매트에서 바로 써먹으세요!'
+          }
+        ],
+        renders: {
+          attacker_pov: {
+            title: '공격자 3D 1인칭 시점 (현실)',
+            badge: '현실 · 공격자 시선',
+            filename: 'pov_attacker_3d.mp4',
+            cameraStyle: '1st-Person Headcam',
+            why: '방어자의 팔꿈치가 벌어지며 몸통·앞다리가 훤히 열리는 공격자 시선입니다.',
+            i2vPrompt:
+              "Photorealistic 3D first-person POV wrestling footage from the attacking wrestler's eyes (red singlet). The viewer pulls the blue-singlet opponent's wrist wide, exposing the ribs and lead leg, then drops level sharply and shoots into a single-leg takedown. Dramatic arena spotlights, crisp realism."
+          },
+          defender_fail: {
+            title: '방어자 실패 3D 시점 (현실)',
+            badge: '현실 · 방어자 시선',
+            filename: 'pov_defender_fail.mp4',
+            cameraStyle: '1st-Person Headcam',
+            why: '당황해서 팔을 뻗고 힘으로 버티다 3초 만에 매트에 꽂히는 체감 시점입니다.',
+            i2vPrompt:
+              "Photorealistic 3D first-person POV wrestling footage from the defending wrestler's eyes (blue singlet). Viewer stiff-arms nervously as the red-singlet attacker drops low and explodes straight into the lens, tilting the camera violently sideways onto the wrestling mat."
+          },
+          whatif_branch: {
+            title: 'WHAT-IF 반격 3D 분기 (가상)',
+            badge: 'WHAT IF · 가상 반격 결과',
+            filename: 'whatif_counter_3d.mp4',
+            cameraStyle: '1st-Person Headcam',
+            why: '팔꿈치 닫기 → 스텝 아웃 → 언더훅 + 이마 압박으로 상대를 무너뜨리는 반격입니다.',
+            i2vPrompt:
+              "Photorealistic 3D first-person POV wrestling footage from the defending wrestler's eyes (blue singlet). Viewer tucks the right elbow tight to ribs, executes a crisp lateral step-out around the red-singlet opponent, digs a deep left underhook lifting the shoulder, and drives forehead pressure collapsing the opponent onto the mat."
+          }
+        },
+        audio: {
+          voice: '만두귀 대리 (MAT STORY)',
+          filename: 'matstory_ep01_narration.wav',
+          sfxNotes: 'FREEZE 서브베이스 임팩트, 방어자 매트 슬램, 04씬 VHS 리와인드 + 시안 반격 쉬머.'
+        }
+      },
       {
         id: 'wi-01',
         code: 'WHAT IF #01',
@@ -354,17 +465,24 @@
   }
 
   function loadState() {
+    const defaultSettings = { mode: 'free', geminiKey: '', defaultLang: 'ko', aspect: '16:9', showAvatar: true, useRealClips: true, sfxEnabled: true };
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.episodes) && parsed.episodes.length > 0) return parsed;
+        if (parsed && Array.isArray(parsed.episodes) && parsed.episodes.length > 0) {
+          parsed.settings = { ...defaultSettings, ...(parsed.settings || {}) };
+          if (!parsed.episodes.some((e) => e.id === 'ms-01')) {
+            parsed.episodes.unshift(createStarterEpisodes()[0]);
+          }
+          return parsed;
+        }
       }
     } catch (_) {}
     return {
-      activeEpisodeId: 'wi-01',
-      activeStage: 'setup',
-      settings: { mode: 'free', geminiKey: '', defaultLang: 'ko' },
+      activeEpisodeId: 'ms-01',
+      activeStage: 'export',
+      settings: defaultSettings,
       episodes: createStarterEpisodes()
     };
   }
@@ -373,6 +491,10 @@
   let previewIndex = 0;
   let previewTimer = null;
   let isPlayingPreview = false;
+  let activeEngine = null;
+  let studio3dEngine = null;
+  let studio3dBeat = 1;
+  let isRecordingVideo = false;
 
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
@@ -517,6 +639,7 @@
   }
 
   function renderStage() {
+    destroyEngines();
     const ep = getActiveEpisode();
     const container = document.getElementById('stage-container');
     if (state.activeStage === 'setup') renderSetupStage(container, ep);
@@ -524,6 +647,11 @@
     else if (state.activeStage === 'render') render3dStudioStage(container, ep);
     else if (state.activeStage === 'audio') renderAudioStage(container, ep);
     else renderExportStage(container, ep);
+  }
+
+  function destroyEngines() {
+    if (activeEngine) { activeEngine.dispose(); activeEngine = null; }
+    if (studio3dEngine) { studio3dEngine.dispose(); studio3dEngine = null; }
   }
 
   function renderSetupStage(container, ep) {
@@ -798,6 +926,31 @@
 
     container.innerHTML = `
       ${renderIOBanner('render')}
+      <div class="card studio-3d-card" style="padding:18px;">
+        <div class="card-header" style="margin-bottom:12px;">
+          <div>
+            <span class="branch-pill whatif">NEW · ₩0 내장 3D 전술 엔진</span>
+            <h2 class="card-title" style="margin-top:6px;">🎮 브라우저 실시간 3D POV 엔진 (공격자 · 방어자 · WHAT IF 반격)</h2>
+            <p class="card-desc">외부 AI 툴(Veo·Kling) 없이도 지금 바로 공격자·방어자·반격 1인칭 3D POV를 미리 보고, 3개 POV 클립을 원클릭 자동 생성해 아래 카드에 채울 수 있습니다.</p>
+          </div>
+          <button class="btn btn-orange" id="btn-auto-render-3d">🎬 3D POV 클립 3개 자동 생성 (₩0)</button>
+        </div>
+        <div class="studio-3d-grid">
+          <div class="studio-3d-canvas-wrap">
+            <canvas id="studio-3d-canvas"></canvas>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="font-size:12px; color:var(--text-muted);">시점을 선택하면 아래 에피소드 설정(<strong>${escapeHtml(ep.attackerSinglet)}</strong> vs <strong>${escapeHtml(ep.defenderSinglet)}</strong>)에 맞춰 3D POV가 실시간 재생됩니다.</div>
+            <div class="btn-row">
+              <button class="btn btn-sm ${studio3dBeat === 1 ? 'btn-coral' : ''}" data-studio-beat="1">🔴 공격자 1인칭 POV</button>
+              <button class="btn btn-sm ${studio3dBeat === 2 ? 'btn-orange' : ''}" data-studio-beat="2">🟠 방어자 실패 POV</button>
+              <button class="btn btn-sm ${studio3dBeat === 3 ? 'btn-cyan' : ''}" data-studio-beat="3">⚡ WHAT IF 반격 POV</button>
+            </div>
+            <div id="studio-3d-status" style="font-size:12px; color:#67e8f9; min-height:18px;">실시간 3D 전술 프리뷰 준비됨 (외부 실사 AI MP4를 올리면 실사 클립이 우선 적용됩니다)</div>
+          </div>
+        </div>
+      </div>
+
       <div class="card" style="padding:16px 18px;">
         <div class="tool-deck-header">
           <div>
@@ -958,6 +1111,75 @@
     });
 
     bindTaskCheckboxes(container, ep);
+
+    // Mount live Stage 03 Three.js 3D preview engine
+    const studioCanvas = document.getElementById('studio-3d-canvas');
+    if (studioCanvas && window.MatStory3DEngine) {
+      studio3dEngine = new window.MatStory3DEngine(studioCanvas, {
+        aspect: '16:9',
+        showAvatar: state.settings.showAvatar,
+        useRealClips: false
+      });
+      studio3dEngine.setConfig({ sfxEnabled: false });
+      studio3dEngine.setEpisode(ep, media);
+      studio3dEngine.beatIndex = studio3dBeat;
+      studio3dEngine.startLoop((nextIdx) => {
+        if (nextIdx !== studio3dBeat && studio3dEngine) {
+          studio3dEngine.beatIndex = studio3dBeat;
+          studio3dEngine.beatTime = 0;
+        }
+      });
+
+      container.querySelectorAll('[data-studio-beat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          studio3dBeat = Number(btn.dataset.studioBeat);
+          if (studio3dEngine) {
+            studio3dEngine.beatIndex = studio3dBeat;
+            studio3dEngine.beatTime = 0;
+          }
+          container.querySelectorAll('[data-studio-beat]').forEach((b) => {
+            b.className = 'btn btn-sm';
+          });
+          btn.className = studio3dBeat === 1 ? 'btn btn-sm btn-coral' : (studio3dBeat === 2 ? 'btn btn-sm btn-orange' : 'btn btn-sm btn-cyan');
+        });
+      });
+
+      const autoBtn = document.getElementById('btn-auto-render-3d');
+      const statusEl = document.getElementById('studio-3d-status');
+      autoBtn?.addEventListener('click', async () => {
+        if (isRecordingVideo) return;
+        isRecordingVideo = true;
+        autoBtn.disabled = true;
+        const targets = [
+          { beatIdx: 1, slot: 'attacker_povVideoUrl', task: 'attackerVideoReady', label: '공격자 3D POV' },
+          { beatIdx: 2, slot: 'defender_failVideoUrl', task: 'defenderVideoReady', label: '방어자 실패 POV' },
+          { beatIdx: 3, slot: 'whatif_branchVideoUrl', task: 'whatIfVideoReady', label: 'WHAT IF 반격 POV' }
+        ];
+        try {
+          for (let i = 0; i < targets.length; i++) {
+            const tg = targets[i];
+            autoBtn.textContent = `녹화 중 (${i + 1}/3) · ${tg.label}...`;
+            const res = await studio3dEngine.recordVideo({
+              singleBeatIdx: tg.beatIdx,
+              onProgress: (p) => {
+                if (statusEl) statusEl.textContent = `🎬 ${tg.label} 3D 렌더링 중... ${Math.round(p * 100)}%`;
+              }
+            });
+            media[tg.slot] = res.url;
+            ep.tasks[tg.task] = true;
+          }
+          saveState();
+          showToast('3D POV 클립 3개 자동 생성 완료! 5단계 미리보기에도 자동 연결됐습니다.');
+          isRecordingVideo = false;
+          renderAll();
+        } catch (err) {
+          isRecordingVideo = false;
+          autoBtn.disabled = false;
+          autoBtn.textContent = '🎬 3D POV 클립 3개 자동 생성 (₩0)';
+          showToast(err.message || '녹화 중 오류가 발생했습니다.');
+        }
+      });
+    }
   }
 
   function renderAudioStage(container, ep) {
@@ -1040,41 +1262,51 @@
 
   function renderExportStage(container, ep) {
     const media = getMedia(ep.id);
-    const sc = ep.scenes[previewIndex] || ep.scenes[0];
-
-    let videoUrl = '';
-    let imgUrl = '';
-    if (sc.source === 'source_clip.mp4') videoUrl = media.sourceClipUrl;
-    else if (sc.source === 'pov_attacker_3d.mp4') { videoUrl = media.attacker_povVideoUrl; imgUrl = media.attacker_povStartUrl; }
-    else if (sc.source === 'pov_defender_fail.mp4') { videoUrl = media.defender_failVideoUrl; imgUrl = media.defender_failStartUrl; }
-    else { videoUrl = media.whatif_branchVideoUrl; imgUrl = media.whatif_branchStartUrl; }
-
-    let visualHtml = `<div style="padding:24px; text-align:center; color:var(--text-muted); font-size:12px;">
-      <div style="font-size:28px; margin-bottom:8px;">🤼‍♂️</div>
-      <div><strong>${escapeHtml(sc.source)}</strong></div>
-      <div style="margin-top:6px;">1단계 또는 3단계에서 이 클립을 올리면 여기서 실시간 재생됩니다.</div>
-    </div>`;
-    if (videoUrl) visualHtml = `<video src="${videoUrl}" autoplay loop muted playsinline></video>`;
-    else if (imgUrl) visualHtml = `<img src="${imgUrl}" alt="프레임 미리보기" />`;
+    const aspect = state.settings.aspect || '16:9';
+    const showAvatar = state.settings.showAvatar !== false;
+    const useRealClips = state.settings.useRealClips !== false;
+    const sfxEnabled = state.settings.sfxEnabled !== false;
+    const isLandscape = aspect === '16:9';
+    const totalSec = ep.scenes.reduce((acc, s) => acc + Number(s.durationSec || 0), 0);
 
     container.innerHTML = `
       ${renderIOBanner('export')}
-      <div class="preview-layout">
-        <div>
-          <div class="phone-frame">
-            <div class="phone-stage-media">${visualHtml}</div>
-            <div class="phone-overlay">
-              <span class="branch-pill ${sc.branch}" style="align-self:flex-start;">${escapeHtml(sc.code)} · ${sc.durationSec}초</span>
-              <div class="phone-bottom">
-                <div class="phone-headline">${escapeHtml(sc.headline)}</div>
-                <div class="phone-caption">${escapeHtml(sc.narration)}</div>
-              </div>
-            </div>
+
+      <div class="stage-toolbar">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <div class="toggle-group" role="group" aria-label="화면 비율">
+            <button class="toggle-pill ${isLandscape ? 'active-orange' : ''}" id="btn-aspect-16x9">📺 16:9 MAT STORY 롱폼</button>
+            <button class="toggle-pill ${!isLandscape ? 'active' : ''}" id="btn-aspect-9x16">📱 9:16 유튜브 쇼츠</button>
           </div>
+
+          <button class="toggle-pill ${showAvatar ? 'active-orange' : ''}" id="btn-toggle-avatar" style="border:1px solid var(--border-strong);">
+            ${showAvatar ? '🧑‍💼 만두귀 대리 ON' : '🧑‍💼 만두귀 대리 OFF'}
+          </button>
+
+          <button class="toggle-pill ${!useRealClips ? 'active' : ''}" id="btn-toggle-source" style="border:1px solid var(--border-strong);">
+            ${useRealClips ? '🎬 실제 클립 + 3D 자동 혼합' : '🎮 내장 3D 전술 엔진 전용'}
+          </button>
+
+          <button class="toggle-pill ${sfxEnabled ? 'active' : ''}" id="btn-toggle-sfx" style="border:1px solid var(--border-strong);">
+            ${sfxEnabled ? '🔊 효과음 ON' : '🔇 효과음 OFF'}
+          </button>
+        </div>
+
+        <button class="btn btn-orange" id="btn-record-full">⏺ 완성 영상 바로 녹화 · 다운로드 (${totalSec}초)</button>
+      </div>
+
+      <div class="preview-layout ${isLandscape ? 'landscape' : ''}">
+        <div>
+          <div class="stage-canvas-frame ${isLandscape ? 'aspect-16x9' : 'aspect-9x16'}">
+            <canvas id="export-3d-canvas"></canvas>
+          </div>
+
+          ${media.narrationUrl ? `<audio id="export-narration-audio" src="${media.narrationUrl}" style="display:none;"></audio>` : ''}
 
           <div class="btn-row" style="justify-content:center; margin-top:12px;">
             <button class="btn btn-coral btn-sm" id="btn-toggle-play">${isPlayingPreview ? '⏸ 일시정지' : '▶ 5비트 연속 재생'}</button>
             <button class="btn btn-sm" id="btn-step-next">다음 비트 →</button>
+            <span id="record-progress-label" style="font-size:12px; color:#67e8f9; align-self:center; margin-left:6px;"></span>
           </div>
         </div>
 
@@ -1082,8 +1314,8 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <h2 class="card-title">05 · 9:16 미리보기 & 최종 내보내기 킷</h2>
-                <p class="card-desc">아래 비트를 눌러 실제 vs What-If 자막을 검수한 뒤, 합본 스크립트와 유튜브 업로드 킷을 내려받으세요.</p>
+                <h2 class="card-title">05 · ${isLandscape ? '16:9 MAT STORY 롱폼 복기' : '9:16 쇼츠'} 미리보기 & 내보내기 킷</h2>
+                <p class="card-desc">비트를 클릭해 3D 공격자/방어자/반격 POV와 만두귀 대리 리액션을 확인하고, 상단 버튼으로 완성 영상을 바로 저장하거나 FFmpeg 킷을 내려받으세요.</p>
               </div>
             </div>
 
@@ -1092,7 +1324,7 @@
                 .map(
                   (s, idx) => `
                 <button class="timeline-seg ${idx === previewIndex ? 'active' : ''}" data-preview-idx="${idx}">
-                  <div>0${idx + 1}</div>
+                  <div>0${idx + 1} · ${s.durationSec}s</div>
                   <div style="font-size:10px; opacity:0.85;">${escapeHtml(BRANCH_LABEL[s.branch] || s.branch)}</div>
                 </button>
               `
@@ -1101,7 +1333,7 @@
             </div>
 
             <div class="btn-row" style="margin-top:16px;">
-              <button class="btn btn-primary" id="btn-dl-sh">⬇ FFmpeg 합본 스크립트 (.sh)</button>
+              <button class="btn btn-primary" id="btn-dl-sh">⬇ FFmpeg 합본 스크립트 (${aspect} .sh)</button>
               <button class="btn btn-cyan" id="btn-dl-yt">⬇ 유튜브 업로드 킷 (.md)</button>
               <button class="btn" id="btn-dl-json">⬇ 에피소드 명세 (.json)</button>
             </div>
@@ -1112,7 +1344,7 @@
             <div class="checklist">
               <label class="check-row ${ep.tasks.exported ? 'checked' : ''}">
                 <input type="checkbox" data-task="exported" ${ep.tasks.exported ? 'checked' : ''} />
-                <span class="check-text">9:16 3D 레슬링 What-If 최종 영상 합본 및 업로드 준비 완료</span>
+                <span class="check-text">${aspect} MAT STORY 3D What-If + 만두귀 대리 최종 영상 준비 완료</span>
               </label>
             </div>
           </div>
@@ -1120,27 +1352,151 @@
       </div>
     `;
 
+    const canvas = document.getElementById('export-3d-canvas');
+    const audioEl = document.getElementById('export-narration-audio');
+    if (canvas && window.MatStory3DEngine) {
+      activeEngine = new window.MatStory3DEngine(canvas, { aspect, showAvatar, useRealClips });
+      activeEngine.setConfig({ sfxEnabled });
+      activeEngine.setEpisode(ep, media);
+      if (audioEl) activeEngine.attachAudioElement(audioEl);
+
+      if (isPlayingPreview) {
+        activeEngine.beatIndex = previewIndex;
+        activeEngine.startLoop((newIdx) => {
+          previewIndex = newIdx;
+          container.querySelectorAll('[data-preview-idx]').forEach((b) => {
+            b.classList.toggle('active', Number(b.dataset.previewIdx) === previewIndex);
+          });
+        });
+      } else {
+        activeEngine.renderStaticBeat(previewIndex, previewIndex === 0 ? 0.55 : (previewIndex === 2 ? 0.85 : 0.52));
+        setTimeout(() => {
+          if (activeEngine && !activeEngine.isPlaying) {
+            activeEngine.renderStaticBeat(previewIndex, previewIndex === 0 ? 0.55 : (previewIndex === 2 ? 0.85 : 0.52));
+          }
+        }, 280);
+      }
+    }
+
+    document.getElementById('btn-aspect-16x9').addEventListener('click', () => {
+      if (state.settings.aspect === '16:9') return;
+      state.settings.aspect = '16:9';
+      saveState();
+      renderStage();
+    });
+    document.getElementById('btn-aspect-9x16').addEventListener('click', () => {
+      if (state.settings.aspect === '9:16') return;
+      state.settings.aspect = '9:16';
+      saveState();
+      renderStage();
+    });
+    document.getElementById('btn-toggle-avatar').addEventListener('click', () => {
+      state.settings.showAvatar = !showAvatar;
+      saveState();
+      renderStage();
+    });
+    document.getElementById('btn-toggle-source').addEventListener('click', () => {
+      state.settings.useRealClips = !useRealClips;
+      saveState();
+      renderStage();
+    });
+    document.getElementById('btn-toggle-sfx').addEventListener('click', () => {
+      state.settings.sfxEnabled = !sfxEnabled;
+      saveState();
+      renderStage();
+    });
+
     container.querySelectorAll('[data-preview-idx]').forEach((btn) => {
       btn.addEventListener('click', () => {
         stopPreview();
         previewIndex = Number(btn.dataset.previewIdx);
-        renderStage();
+        container.querySelectorAll('[data-preview-idx]').forEach((b) => {
+          b.classList.toggle('active', Number(b.dataset.previewIdx) === previewIndex);
+        });
+        const playBtn = document.getElementById('btn-toggle-play');
+        if (playBtn) playBtn.textContent = '▶ 5비트 연속 재생';
+        if (activeEngine) {
+          activeEngine.renderStaticBeat(previewIndex, previewIndex === 0 ? 0.55 : (previewIndex === 2 ? 0.85 : 0.52));
+        }
       });
     });
 
     document.getElementById('btn-step-next').addEventListener('click', () => {
       stopPreview();
       previewIndex = (previewIndex + 1) % ep.scenes.length;
-      renderStage();
+      container.querySelectorAll('[data-preview-idx]').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.previewIdx) === previewIndex);
+      });
+      const playBtn = document.getElementById('btn-toggle-play');
+      if (playBtn) playBtn.textContent = '▶ 5비트 연속 재생';
+      if (activeEngine) {
+        activeEngine.renderStaticBeat(previewIndex, previewIndex === 0 ? 0.55 : (previewIndex === 2 ? 0.85 : 0.52));
+      }
     });
 
     document.getElementById('btn-toggle-play').addEventListener('click', () => {
-      if (isPlayingPreview) { stopPreview(); renderStage(); }
-      else startPreview(ep);
+      const playBtn = document.getElementById('btn-toggle-play');
+      if (isPlayingPreview) {
+        stopPreview();
+        if (audioEl) audioEl.pause();
+        if (playBtn) playBtn.textContent = '▶ 5비트 연속 재생';
+      } else {
+        isPlayingPreview = true;
+        if (playBtn) playBtn.textContent = '⏸ 일시정지';
+        if (audioEl) { audioEl.currentTime = 0; audioEl.play().catch(() => {}); }
+        if (activeEngine) {
+          activeEngine.beatIndex = previewIndex;
+          activeEngine.beatTime = 0;
+          activeEngine.startLoop((newIdx) => {
+            previewIndex = newIdx;
+            container.querySelectorAll('[data-preview-idx]').forEach((b) => {
+              b.classList.toggle('active', Number(b.dataset.previewIdx) === previewIndex);
+            });
+          });
+        }
+      }
+    });
+
+    const recBtn = document.getElementById('btn-record-full');
+    const progLabel = document.getElementById('record-progress-label');
+    recBtn.addEventListener('click', async () => {
+      if (isRecordingVideo || !activeEngine) return;
+      isRecordingVideo = true;
+      recBtn.disabled = true;
+      recBtn.textContent = '⏺ 3D + 만두귀 영상 녹화 중...';
+      if (audioEl) { audioEl.currentTime = 0; audioEl.play().catch(() => {}); }
+      try {
+        const res = await activeEngine.recordVideo({
+          singleBeatIdx: null,
+          onProgress: (p, curIdx) => {
+            if (progLabel) progLabel.textContent = `녹화 진행 ${Math.round(p * 100)}% (비트 0${curIdx + 1}/05)`;
+            container.querySelectorAll('[data-preview-idx]').forEach((b) => {
+              b.classList.toggle('active', Number(b.dataset.previewIdx) === curIdx);
+            });
+          }
+        });
+        if (audioEl) audioEl.pause();
+        const a = document.createElement('a');
+        a.href = res.url;
+        a.download = `MATSTORY_${ep.id}_${aspect.replace(':', 'x')}.${res.ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        ep.tasks.exported = true;
+        saveState();
+        showToast(`완성 영상 다운로드 완료! (MATSTORY_${ep.id}_${aspect.replace(':', 'x')}.${res.ext})`);
+      } catch (err) {
+        showToast(err.message || '녹화 중 오류가 발생했습니다.');
+      } finally {
+        isRecordingVideo = false;
+        recBtn.disabled = false;
+        recBtn.textContent = `⏺ 완성 영상 바로 녹화 · 다운로드 (${totalSec}초)`;
+        if (progLabel) progLabel.textContent = '';
+      }
     });
 
     document.getElementById('btn-dl-sh').addEventListener('click', () => {
-      downloadFile(`assemble_whatif_${ep.id}.sh`, buildStitcher(ep));
+      downloadFile(`assemble_whatif_${ep.id}_${aspect.replace(':', 'x')}.sh`, buildStitcher(ep));
       showToast('FFmpeg 자동 합본 스크립트를 내려받았습니다!');
     });
     document.getElementById('btn-dl-yt').addEventListener('click', () => {
@@ -1155,25 +1511,11 @@
     bindTaskCheckboxes(container, ep);
   }
 
-  function startPreview(ep) {
-    isPlayingPreview = true;
-    renderStage();
-    const advance = () => {
-      if (!isPlayingPreview) return;
-      const dur = Math.max(2, Number(ep.scenes[previewIndex]?.durationSec || 5)) * 1000;
-      previewTimer = setTimeout(() => {
-        previewIndex = (previewIndex + 1) % ep.scenes.length;
-        renderStage();
-        advance();
-      }, dur);
-    };
-    advance();
-  }
-
   function stopPreview() {
     isPlayingPreview = false;
     clearTimeout(previewTimer);
     previewTimer = null;
+    if (activeEngine) activeEngine.stopLoop();
   }
 
   function bindTaskCheckboxes(container, ep) {
@@ -1201,8 +1543,12 @@
   }
 
   function buildStitcher(ep) {
+    const is16x9 = (state.settings.aspect || '16:9') === '16:9';
+    const W = is16x9 ? 1920 : 1080;
+    const H = is16x9 ? 1080 : 1920;
+    const tag = is16x9 ? '16x9' : '9x16';
     return `#!/usr/bin/env bash
-# 3D 레슬링 What-If 제작 OS 자동 생성 (${ep.code} — ${ep.title})
+# MAT STORY × 3D 레슬링 What-If 제작 OS 자동 생성 (${ep.code} — ${ep.title} · ${W}x${H})
 set -euo pipefail
 FFMPEG="\${FFMPEG:-ffmpeg}"
 
@@ -1213,14 +1559,14 @@ done
 "$FFMPEG" -y \\
   -i source_clip.mp4 -i pov_attacker_3d.mp4 -i pov_defender_fail.mp4 -i whatif_counter_3d.mp4 \\
   -filter_complex "\\
-    [0:v]trim=0:${ep.scenes[0].durationSec},setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30[v0];\\
-    [1:v]trim=0:${ep.scenes[1].durationSec},setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30[v1];\\
-    [2:v]trim=0:${ep.scenes[2].durationSec},setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30[v2];\\
-    [3:v]trim=0:${ep.scenes[3].durationSec},setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30[v3];\\
-    [0:v]trim=0:${ep.scenes[4].durationSec},setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30[v4];\\
+    [0:v]trim=0:${ep.scenes[0].durationSec},setpts=PTS-STARTPTS,scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=30[v0];\\
+    [1:v]trim=0:${ep.scenes[1].durationSec},setpts=PTS-STARTPTS,scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=30[v1];\\
+    [2:v]trim=0:${ep.scenes[2].durationSec},setpts=PTS-STARTPTS,scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=30[v2];\\
+    [3:v]trim=0:${ep.scenes[3].durationSec},setpts=PTS-STARTPTS,scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=30[v3];\\
+    [0:v]trim=0:${ep.scenes[4].durationSec},setpts=PTS-STARTPTS,scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=30[v4];\\
     [v0][v1][v2][v3][v4]concat=n=5:v=1:a=0[vout]" \\
-  -map "[vout]" -c:v libx264 -pix_fmt yuv420p -crf 18 -r 30 "FINAL_3D_WHATIF_${ep.id}.mp4"
-echo "완료 -> FINAL_3D_WHATIF_${ep.id}.mp4"
+  -map "[vout]" -c:v libx264 -pix_fmt yuv420p -crf 18 -r 30 "FINAL_MATSTORY_${ep.id}_${tag}.mp4"
+echo "완료 -> FINAL_MATSTORY_${ep.id}_${tag}.mp4"
 `;
   }
 
