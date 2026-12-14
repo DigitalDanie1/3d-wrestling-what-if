@@ -2,6 +2,7 @@
   const STORAGE_KEY = 'wrestling_3d_whatif_os_ko_v2';
 
   const STAGES = [
+    { id: 'deliverables', num: '📦', title: '전체 결과물 (01→05)' },
     { id: 'setup', num: '01', title: '경기 & What-If 설정' },
     { id: 'script', num: '02', title: '실제 vs What-If 대본' },
     { id: 'render', num: '03', title: '3D POV 렌더 스튜디오' },
@@ -456,7 +457,7 @@
         const m = getMedia('wi-01');
         if (!m.sourceClipUrl) {
           m.sourceClipUrl = './assets/source_clip.mp4';
-          if (state.activeEpisodeId === 'wi-01' && (state.activeStage === 'setup' || state.activeStage === 'export')) {
+          if (state.activeEpisodeId === 'wi-01' && (state.activeStage === 'setup' || state.activeStage === 'export' || state.activeStage === 'deliverables')) {
             renderStage();
           }
         }
@@ -480,8 +481,8 @@
       }
     } catch (_) {}
     return {
-      activeEpisodeId: 'ms-01',
-      activeStage: 'export',
+      activeEpisodeId: 'wi-01',
+      activeStage: 'deliverables',
       settings: defaultSettings,
       episodes: createStarterEpisodes()
     };
@@ -511,6 +512,7 @@
   }
 
   function stageStatus(ep, stageId) {
+    if (stageId === 'deliverables') return 'done';
     const t = ep.tasks;
     if (stageId === 'setup') return t.sourceClipReady && t.whatIfLocked ? 'done' : (t.sourceClipReady || t.whatIfLocked ? 'in-progress' : 'idle');
     if (stageId === 'script') return t.scriptApproved ? 'done' : 'idle';
@@ -638,15 +640,62 @@
       idx === STAGES.length - 1 ? '최종 완료 표시 ✓' : `다음: ${STAGES[idx + 1].title} →`;
   }
 
+  function getDeliverablesCtx() {
+    return {
+      aspect: state.settings.aspect || '16:9',
+      episodes: state.episodes,
+      buildStitcher,
+      buildYtKit,
+      showToast,
+      rerender: () => renderAll(),
+      goToStage: (stageId) => {
+        stopPreview();
+        state.activeStage = stageId;
+        saveState();
+        renderAll();
+      },
+      switchEpisode: (epId) => {
+        stopPreview();
+        state.activeEpisodeId = epId;
+        previewIndex = 0;
+        saveState();
+        renderAll();
+      }
+    };
+  }
+
+  function appendInlineDeliverables(container, stageId, ep) {
+    if (!window.WhatIfDeliverables) return;
+    const media = getMedia(ep.id);
+    const ctx = getDeliverablesCtx();
+    const wrap = document.createElement('div');
+    wrap.innerHTML = window.WhatIfDeliverables.renderInlineStageDeliverables(stageId, ep, media, ctx);
+    container.appendChild(wrap);
+    window.WhatIfDeliverables.bindDeliverableActions(wrap, ep, media, ctx);
+  }
+
   function renderStage() {
     destroyEngines();
     const ep = getActiveEpisode();
     const container = document.getElementById('stage-container');
-    if (state.activeStage === 'setup') renderSetupStage(container, ep);
-    else if (state.activeStage === 'script') renderScriptStage(container, ep);
-    else if (state.activeStage === 'render') render3dStudioStage(container, ep);
-    else if (state.activeStage === 'audio') renderAudioStage(container, ep);
-    else renderExportStage(container, ep);
+    if (state.activeStage === 'deliverables' && window.WhatIfDeliverables) {
+      window.WhatIfDeliverables.renderDeliverablesHub(container, ep, getMedia(ep.id), getDeliverablesCtx());
+    } else if (state.activeStage === 'setup') {
+      renderSetupStage(container, ep);
+      appendInlineDeliverables(container, 'setup', ep);
+    } else if (state.activeStage === 'script') {
+      renderScriptStage(container, ep);
+      appendInlineDeliverables(container, 'script', ep);
+    } else if (state.activeStage === 'render') {
+      render3dStudioStage(container, ep);
+      appendInlineDeliverables(container, 'render', ep);
+    } else if (state.activeStage === 'audio') {
+      renderAudioStage(container, ep);
+      appendInlineDeliverables(container, 'audio', ep);
+    } else {
+      renderExportStage(container, ep);
+      appendInlineDeliverables(container, 'export', ep);
+    }
   }
 
   function destroyEngines() {
@@ -1476,6 +1525,8 @@
           }
         });
         if (audioEl) audioEl.pause();
+        media.finalVideoUrl = res.url;
+        media.finalVideoExt = res.ext;
         const a = document.createElement('a');
         a.href = res.url;
         a.download = `MATSTORY_${ep.id}_${aspect.replace(':', 'x')}.${res.ext}`;
@@ -1603,6 +1654,13 @@ ${ep.scenes.map((s) => `- **${s.code} (${s.durationSec}초)** | ${s.headline} �
     state.activeStage = 'setup';
     saveState();
     showToast(`${ep.code} 생성 완료`);
+    renderAll();
+  });
+
+  document.getElementById('btn-open-deliverables')?.addEventListener('click', () => {
+    stopPreview();
+    state.activeStage = 'deliverables';
+    saveState();
     renderAll();
   });
 
