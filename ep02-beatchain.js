@@ -28,7 +28,9 @@
       action: '내 왼손으로 목을 잡은 노랑 오른손을 화면 왼쪽 바깥·아래로 쳐내기',
       endPose: '노랑 손이 목에서 떨어져 아래로 빠지고 왼쪽 길 열림. 엉덩이 제자리.',
       forbid: '손싸움 금지 · 아직 슛 금지 · 손목밴드/전신 금지',
-      startRef: 'A1prime-matte_candidate1.png', endRef: 'A2-endkey_candidate4.png',
+      startRef: 'A1prime-start-clean.jpg', endRef: 'A2-end-target.jpg',
+      defaultStartUrl: './assets/ep02/keyframes/A1prime-start-clean.jpg',
+      defaultEndUrl: './assets/ep02/keyframes/A2-end-target.jpg',
       syncWord: '“쳐내고” = A2 접촉 (13.0–14.2s)',
       promptBody: `My left hand slaps the yellow opponent's gripping hand off my neck, knocking his hand down and outward to the left. My hips stay in place, I do not shoot yet. End pose: his hand is off my neck and dropped low, the path on that side is open.`
     },
@@ -37,7 +39,9 @@
       action: '엉덩이를 수직으로 낮추는 레벨체인지',
       endPose: '낮은 레벨체인지 스탠스, 무릎 굽힘, 시선은 왼쪽 앞다리. 양손은 가드 유지.',
       forbid: '손 먼저 뻗기 금지 · 허리만 숙이기 금지',
-      startRef: 'A2 통과 테이크 끝 프레임', endRef: 'A3-endkey_candidate4.png',
+      startRef: 'A2 통과 테이크 끝 프레임', endRef: 'A3-end-target.jpg',
+      defaultStartUrl: '',
+      defaultEndUrl: './assets/ep02/keyframes/A3-end-target.jpg',
       syncWord: '“낮춥니다” = A3 완료 (14.2–15.5s)',
       promptBody: `I drop my hips straight down into a low stance, knees bent, head up looking at his front leg on the left side of frame, the side I just cleared. My hands stay in guard and do not reach. End pose: low level-changed stance, feet still planted.`
     },
@@ -46,7 +50,9 @@
       action: '열린 왼쪽으로 35° 대각선 앞발 스텝 (노랑 앞발 바깥쪽 착지)',
       endPose: '앞발이 노랑 앞발 바깥쪽에 착지, 내 어깨는 상대 허벅지 높이. 손은 아직 안 닿음.',
       forbid: '손이 발보다 먼저 닿으면 즉시 FAIL · 정면 진입 금지',
-      startRef: 'A3 통과 테이크 끝 프레임', endRef: 'A4-endkey_candidate5.png',
+      startRef: 'A3 통과 테이크 끝 프레임', endRef: 'A4-end-target.jpg',
+      defaultStartUrl: '',
+      defaultEndUrl: './assets/ep02/keyframes/A4-end-target.jpg',
       syncWord: '“발이 먼저” = A4 착지 (15.5–17.0s)',
       promptBody: `I step my left foot diagonally forward to the left at 35 degrees to the outside of his front foot on the left side of frame, my right trail foot follows. My hands still do not touch his leg. End pose: lead foot landed beside his front foot, my shoulder at his thigh height.`
     },
@@ -55,7 +61,9 @@
       action: '발 착지 후 양손으로 화면 왼쪽 앞다리를 감아 가슴에 잠금',
       endPose: '어깨는 허벅지 앞면, 양손 깍지 잠금, 노랑 얼굴 정면 유지.',
       forbid: '반대 다리 금지 · 한 손 금지 · 상대 얼굴 사라짐 금지',
-      startRef: 'A4 통과 테이크 끝 프레임', endRef: 'A5-endkey_candidate4.png',
+      startRef: 'A4 통과 테이크 끝 프레임', endRef: 'A5-end-target.jpg',
+      defaultStartUrl: '',
+      defaultEndUrl: './assets/ep02/keyframes/A5-end-target.jpg',
       syncWord: '“잠급니다” = A5 잠금 (17.0–18.5s)',
       promptBody: `Only after my foot has landed, both my hands wrap and lock behind his front leg on the left side of frame, pulling it tight to my chest, my left shoulder against the front of his thigh. His face stays visible in front. End pose: leg locked to my chest, hands clasped.`
     },
@@ -64,7 +72,9 @@
       action: '잠금 유지하고 왼쪽 각도 방향으로 뒷발 밀어 드라이브',
       endPose: '노랑 뒤꿈치가 들리고 뒤로 밀려 넘어지기 시작함. 다리 잠금 유지.',
       forbid: '들어올리기(리프트) 금지 · 잠금 풀림 금지',
-      startRef: 'A5 통과 테이크 끝 프레임', endRef: 'A6-endkey_candidate8.png',
+      startRef: 'A5 통과 테이크 끝 프레임', endRef: 'A6-end-target.jpg',
+      defaultStartUrl: '',
+      defaultEndUrl: './assets/ep02/keyframes/A6-end-target.jpg',
       syncWord: '“각도로 밀면” = A6 드라이브 (18.5–20.0s)',
       promptBody: `Keeping his left-side leg locked to my chest, I drive forward and to the left off my right trail foot. He is pushed backward onto his heels. I do not lift him. End pose: he is falling backward, leg still locked.`
     },
@@ -73,7 +83,9 @@
       action: '노랑 엉덩이/등 매트 착지, 나는 위에서 다리 컨트롤 유지',
       endPose: '노랑이 매트에 쓰러지고 나는 위에서 컨트롤 홀드 (+2).',
       forbid: '위치 뒤집힘 금지 · 3인칭 전환 금지',
-      startRef: 'A6 통과 테이크 끝 프레임', endRef: 'A7-endkey_candidate5.png',
+      startRef: 'A6 통과 테이크 끝 프레임', endRef: 'A7-end-target.jpg',
+      defaultStartUrl: '',
+      defaultEndUrl: './assets/ep02/keyframes/A7-end-target.jpg',
       syncWord: '“플러스 투” = A7 착지 (20.0–21.5s)',
       promptBody: `He lands on his hip and back on the mat while I stay on top controlling the locked leg. End pose: he is down, I am on top, hold for score.`
     },
@@ -82,7 +94,9 @@
       action: '남색 공격자의 정면 낮게 들어오는 슛인을 맞이 (남색 머리 화면 오른쪽)',
       endPose: '남색 머리 화면 오른쪽 정면 크게, 내 양손이 머리·어깨 위.',
       forbid: '내가 먼저 도망 금지 · 정수리만 보임 금지 · 좌우 섞임 금지',
-      startRef: 'A트랙과 동일 얼굴/스타일 D1 시작 키프레임', endRef: 'D1-endkey_candidate5.png',
+      startRef: 'A트랙과 동일 얼굴/스타일 D1 시작 키프레임', endRef: 'D1-end-target.jpg',
+      defaultStartUrl: '',
+      defaultEndUrl: './assets/ep02/keyframes/D1-end-target.jpg',
       syncWord: '“방어 입장에선” = D1 맞이 (21.5–22.5s)',
       promptBody: `The navy opponent shoots straight in low toward my legs, his face large in front of my camera, his head arriving on the right side of frame. My hands come down onto his head and shoulder. End pose: his head is in front of my chest on the right side of frame, my hands on him.`
     },
@@ -91,7 +105,9 @@
       action: '스플롤: 엉덩이 뒤로, 양다리 뒤로 뻗기, 가슴 체중으로 압박',
       endPose: '남색이 아래에 납작하게 깔리고 내 다리에 못 닿음.',
       forbid: '무릎 꿇기 금지 · 다리 잡힘 금지',
-      startRef: 'D1 통과 테이크 끝 프레임', endRef: 'D2-endkey_candidate6.png',
+      startRef: 'D1 통과 테이크 끝 프레임', endRef: 'D2-end-target.jpg',
+      defaultStartUrl: '',
+      defaultEndUrl: './assets/ep02/keyframes/D2-end-target.jpg',
       syncWord: '“엉덩이부터 빼고” = D2 스플롤 (22.5–23.8s)',
       promptBody: `I sprawl: my hips shoot backward, both legs extend back with toes on the mat, my chest weight presses down on his head and shoulders. He flattens under me and cannot reach my legs. End pose: sprawled heavy on top of him.`
     },
@@ -100,7 +116,9 @@
       action: '스플롤 체중 유지하며 양손으로 남색 머리·어깨(오른쪽)를 매트로 누르기',
       endPose: '남색 이마가 매트 쪽으로 고정, 내 양손이 머리·어깨 위 고정.',
       forbid: '목 조르기 형태 금지 · 노란 소매/장갑 금지',
-      startRef: 'D2 통과 테이크 끝 프레임', endRef: 'D3-endkey_candidate11.png',
+      startRef: 'D2 통과 테이크 끝 프레임', endRef: 'D3-end-target.jpg',
+      defaultStartUrl: '',
+      defaultEndUrl: './assets/ep02/keyframes/D3-end-target.jpg',
       syncWord: '“머리를 누르세요” = D3 압박 (23.8–25.0s)',
       promptBody: `Keeping my sprawl weight down, both my hands press his head and shoulder, still on the right side of frame, toward the mat and hold him flat. End pose: he is pinned flat, my hands fixed on his head and shoulder.`
     },
@@ -109,7 +127,9 @@
       action: '오른팔로 목·겨드랑이 감고 왼손으로 오른손목 잡아 프론트 헤드락 잠금',
       endPose: '프론트 헤드락 잠금 완료, 남색 머리가 내 오른쪽 옆구리에 고정.',
       forbid: '상대 정수리만 보이고 정체성 깨짐 주의 · 팔다리 합체 금지',
-      startRef: 'D3 통과 테이크 끝 프레임', endRef: 'D4-endkey_candidate9.png',
+      startRef: 'D3 통과 테이크 끝 프레임', endRef: 'D4-end-target.jpg',
+      defaultStartUrl: '',
+      defaultEndUrl: './assets/ep02/keyframes/D4-end-target.jpg',
       syncWord: '“프론트 헤드락 잠그고” = D4 잠금 (25.0–26.5s)',
       promptBody: `I wrap my right arm around his head and arm, on the right side of frame, into a front headlock and my left hand grabs my right wrist to lock it, shifting my weight to that side. End pose: front headlock locked, his head fixed against my right side.`
     },
@@ -118,7 +138,9 @@
       action: '프론트 헤드락 유지한 채 화면 오른쪽으로 돌아 남색 등 위로 컨트롤',
       endPose: '내 가슴이 남색 등 위, 잠금 유지, 위에서 컨트롤 (+2).',
       forbid: '정수리만 보여 컨트롤 약해짐 주의 · 3인칭 이탈 금지',
-      startRef: 'D4 통과 테이크 끝 프레임', endRef: 'D5-endkey_candidate9.png',
+      startRef: 'D4 통과 테이크 끝 프레임', endRef: 'D5-end-target.jpg',
+      defaultStartUrl: '',
+      defaultEndUrl: './assets/ep02/keyframes/D5-end-target.jpg',
       syncWord: '“뒤로 돌면 플러스 투” = D5 완료 (26.5–28.0s)',
       promptBody: `Keeping the front headlock locked with my right arm, I circle toward the right side of frame behind him and climb onto his back with my chest on his back. End pose: I am behind and on top controlling him, hold for score.`
     }
@@ -389,6 +411,8 @@ echo "조립 완료 -> EP02_1080x1920_assembled.mp4"
     const takes = runtimeAssets.takes[beat.id] || [];
     const flowUrl = ctx.getFlowUrl() || DEFAULT_FLOW_URL;
     const fullPrompt = getFullPrompt(beat);
+    const activeStartUrl = runtimeAssets.startImages[beat.id] || beat.defaultStartUrl || '';
+    const activeEndUrl = runtimeAssets.endRefImages[beat.id] || beat.defaultEndUrl || '';
 
     container.innerHTML = `
       <!-- TOP STATUS & HONEST SNS GATE -->
@@ -444,6 +468,50 @@ echo "조립 완료 -> EP02_1080x1920_assembled.mp4"
           <div class="field"><label>강조점 3</label><input type="text" data-bc-brief="emphasis3" value="${esc(st.brief.emphasis3)}" /></div>
         </div>
       </details>
+
+      <!-- SECTION 1.5: EP02 REALITY SOURCE SEGMENT & FULL CONTACT SHEETS -->
+      <section class="card" style="padding:16px 18px;">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div>
+            <h2 class="card-title">🎬 EP02 원본 현실 구간 & 전체 12컷 키프레임 콘택트시트 (기본 탑재됨)</h2>
+            <p class="card-desc">인수인계 패키지의 원본 클립(<code>ep02-source-segment.mp4</code>)과 승인된 스타일라이즈드 3D 키프레임 14장이 모두 웹사이트에 바로 탑재되어 있습니다.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="deliv-card">
+            <div class="deliv-head">
+              <span class="deliv-type video">원본 현실 구간 (MP4)</span>
+              <span class="deliv-filename">ep02-source-segment.mp4</span>
+            </div>
+            <div class="deliv-preview media">
+              <video src="./assets/ep02/ep02-source-segment.mp4" controls playsinline preload="metadata"></video>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" data-bc-dl-url="./assets/ep02/ep02-source-segment.mp4" data-bc-dl-name="ep02-source-segment.mp4">⬇ 원본 구간 MP4 다운로드</button>
+          </div>
+
+          <div class="deliv-card">
+            <div class="deliv-head">
+              <span class="deliv-type cyan">전체 12컷 키프레임 순서표</span>
+              <span class="deliv-filename">all-keyframes-contact-sheet.jpg</span>
+            </div>
+            <div class="deliv-preview media">
+              <img src="./assets/ep02/keyframes/all-keyframes-contact-sheet.jpg" alt="EP02 전체 12컷 키프레임 콘택트시트" style="object-fit:contain;" />
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" data-bc-dl-url="./assets/ep02/keyframes/all-keyframes-contact-sheet.jpg" data-bc-dl-name="all-keyframes-contact-sheet.jpg">⬇ 12컷 콘택트시트 다운로드</button>
+          </div>
+
+          <div class="deliv-card">
+            <div class="deliv-head">
+              <span class="deliv-type sub">원본 경기 프레임 분석표</span>
+              <span class="deliv-filename">original-frames-contact.jpg</span>
+            </div>
+            <div class="deliv-preview media">
+              <img src="./assets/ep02/keyframes/original-frames-contact.jpg" alt="원본 프레임 콘택트시트" style="object-fit:contain;" />
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" data-bc-dl-url="./assets/ep02/keyframes/original-frames-contact.jpg" data-bc-dl-name="original-frames-contact.jpg">⬇ 원본 분석표 다운로드</button>
+          </div>
+        </div>
+      </section>
 
       <!-- SECTION 2: BEAT CHAIN SELECTOR & WORKBENCH -->
       <section class="card bc-workbench">
@@ -501,31 +569,36 @@ echo "조립 완료 -> EP02_1080x1920_assembled.mp4"
             <div class="bc-kf-pair">
               <div class="bc-kf-card">
                 <div class="bc-kf-label">시작 이미지 (Input) · <code>${esc(beat.startRef)}</code></div>
-                <label class="drop-box" style="min-height:135px;">
+                <label class="drop-box" style="min-height:165px;">
                   ${
-                    runtimeAssets.startImages[beat.id]
-                      ? `<img src="${runtimeAssets.startImages[beat.id]}" alt="${beat.id} 시작 이미지" />`
-                      : `<span class="drop-hint"><strong>${esc(beat.startRef)}</strong><br/>드롭 또는 클릭해 불러오기</span>`
+                    activeStartUrl
+                      ? `<img src="${activeStartUrl}" alt="${beat.id} 시작 이미지" style="object-fit:contain; max-height:220px;" />`
+                      : `<span class="drop-hint"><strong>${esc(beat.startRef)}</strong><br/>이전 비트 통과 테이크 끝 프레임이 자동 연결됩니다</span>`
                   }
                   <input type="file" accept="image/*" id="bc-input-start-img" />
                 </label>
                 ${
-                  runtimeAssets.startImages[beat.id]
-                    ? `<button type="button" class="btn btn-sm" id="bc-dl-start-img" style="width:100%;">⬇ ${beat.id} 시작 이미지 (.png)</button>`
+                  activeStartUrl
+                    ? `<button type="button" class="btn btn-sm btn-primary" data-bc-dl-url="${esc(activeStartUrl)}" data-bc-dl-name="${esc(beat.startRef)}" style="width:100%;">⬇ ${beat.id} 시작 이미지 다운로드</button>`
                     : ''
                 }
               </div>
 
               <div class="bc-kf-card">
                 <div class="bc-kf-label">끝 목표 참조 (후보) · <code>${esc(beat.endRef)}</code></div>
-                <label class="drop-box" style="min-height:135px;">
+                <label class="drop-box" style="min-height:165px;">
                   ${
-                    runtimeAssets.endRefImages[beat.id]
-                      ? `<img src="${runtimeAssets.endRefImages[beat.id]}" alt="${beat.id} 끝 목표" />`
+                    activeEndUrl
+                      ? `<img src="${activeEndUrl}" alt="${beat.id} 끝 목표" style="object-fit:contain; max-height:220px;" />`
                       : `<span class="drop-hint"><strong>${esc(beat.endRef)}</strong><br/>비교용 목표 이미지 드롭 (선택)</span>`
                   }
                   <input type="file" accept="image/*" id="bc-input-end-ref" />
                 </label>
+                ${
+                  activeEndUrl
+                    ? `<button type="button" class="btn btn-sm" data-bc-dl-url="${esc(activeEndUrl)}" data-bc-dl-name="${esc(beat.endRef)}" style="width:100%;">⬇ ${beat.id} 끝 목표 이미지 다운로드</button>`
+                    : ''
+                }
               </div>
             </div>
 
@@ -729,9 +802,11 @@ echo "조립 완료 -> EP02_1080x1920_assembled.mp4"
       renderEp02BeatChainStage(container, ctx);
     });
 
-    container.querySelector('#bc-dl-start-img')?.addEventListener('click', () => {
-      const u = runtimeAssets.startImages[beat.id];
-      if (u) downloadUrl(u, `${beat.id}_start_frame.png`);
+    container.querySelectorAll('[data-bc-dl-url]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        downloadUrl(btn.dataset.bcDlUrl, btn.dataset.bcDlName || 'download');
+        ctx.showToast(`다운로드 시작: ${btn.dataset.bcDlName}`);
+      });
     });
 
     container.querySelector('#bc-input-end-ref')?.addEventListener('change', (e) => {
