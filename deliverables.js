@@ -776,6 +776,8 @@ ${ep.audio.sfxNotes || '0.8초 정지 임팩트 + VHS 리와인드 + WHAT-IF 시
         code: ep.code,
         title: ep.title
       },
+      connectedGoogleFlowProject: 'https://flow.google.com/project/8dee7fdc-126f-4b18-b096-8a35fa57a84d',
+      integratedPovPromptMaker: '#pov-flow-bridge (inside Stage 03: render)',
       storageKey: 'wrestling_3d_whatif_os_ko_v2',
       stages: [
         { id: 'deliverables', order: 0, name: '전체 결과물 (01→05)', selector: '[data-stage-id="deliverables"]', role: '첫 화면 가이드 + 모든 단계 결과물 미리보기 및 다운로드 허브' },
@@ -822,7 +824,8 @@ ${ep.audio.sfxNotes || '0.8초 정지 임팩트 + VHS 리와인드 + WHAT-IF 시
               <strong>16:9 롱폼 / 9:16 쇼츠</strong>를 5단계로 완성하는 작업실입니다.
             </p>
           </div>
-          <div class="guide-top-actions">
+          <div class="guide-top-actions" style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-orange" data-goto-stage="render">🔗 POV 지시서 · 내 Flow · MP4 연결 열기</button>
             <button class="btn btn-sm" id="btn-toggle-guide" aria-expanded="true">가이드 접기 ▲</button>
           </div>
         </div>

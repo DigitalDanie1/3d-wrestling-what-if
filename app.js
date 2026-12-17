@@ -96,13 +96,13 @@
       bestFor: '추천: 0.8초 리와인드 Bullet Time, 수비자가 들릴 때 확 꺾이는 FPV 충격 샷'
     },
     {
-      name: 'Google Flow',
-      url: 'https://labs.google/fx/tools/flow',
-      tag: '무료 Veo 3.1',
+      name: 'Google Flow (내 프로젝트)',
+      url: 'https://flow.google.com/project/8dee7fdc-126f-4b18-b096-8a35fa57a84d',
+      tag: '무료 Veo 3.1 · 직링크',
       tagClass: 'free',
       input: '시작/끝 키프레임 + 영문 3D POV 프롬프트',
       output: '경기장 조명·땀·싱글렛 질감이 사실적인 실사 MP4 (매일 무료 크레딧으로 ₩0 테스트 가능)',
-      bestFor: '추천: 무료 1차 테스트 및 메인 WHAT-IF 반격 3D 씬 제작'
+      bestFor: '추천: 내 Flow 프로젝트로 바로 이동해 시작 이미지 + Veo 3.1 영상 생성'
     },
     {
       name: 'Kling AI',
@@ -466,7 +466,16 @@
   }
 
   function loadState() {
-    const defaultSettings = { mode: 'free', geminiKey: '', defaultLang: 'ko', aspect: '16:9', showAvatar: true, useRealClips: true, sfxEnabled: true };
+    const defaultSettings = {
+      mode: 'free',
+      geminiKey: '',
+      defaultLang: 'ko',
+      aspect: '16:9',
+      showAvatar: true,
+      useRealClips: true,
+      sfxEnabled: true,
+      flowProjectUrl: 'https://flow.google.com/project/8dee7fdc-126f-4b18-b096-8a35fa57a84d'
+    };
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -634,6 +643,9 @@
     badge.textContent = state.settings.mode === 'api' ? 'API 자동화 모드' : '무료 수동 모드 (₩0)';
     badge.className = state.settings.mode === 'api' ? 'mode-badge api' : 'mode-badge';
 
+    const topFlow = document.getElementById('btn-topbar-flow');
+    if (topFlow && state.settings.flowProjectUrl) topFlow.href = state.settings.flowProjectUrl;
+
     const idx = STAGES.findIndex((s) => s.id === state.activeStage);
     document.getElementById('btn-prev-stage').disabled = idx <= 0;
     document.getElementById('btn-next-stage').textContent =
@@ -688,6 +700,23 @@
       appendInlineDeliverables(container, 'script', ep);
     } else if (state.activeStage === 'render') {
       render3dStudioStage(container, ep);
+      if (window.WhatIfPovBridge) {
+        window.WhatIfPovBridge.renderBridgePanel(container, ep, getMedia(ep.id), {
+          getFlowUrl: () => state.settings.flowProjectUrl,
+          setFlowUrl: (url) => {
+            state.settings.flowProjectUrl = url;
+            saveState();
+            const topFlow = document.getElementById('btn-topbar-flow');
+            if (topFlow) topFlow.href = url;
+          },
+          showToast,
+          saveAndRefresh: (msg) => {
+            saveState();
+            showToast(msg);
+            renderAll();
+          }
+        });
+      }
       appendInlineDeliverables(container, 'render', ep);
     } else if (state.activeStage === 'audio') {
       renderAudioStage(container, ep);
@@ -1666,12 +1695,18 @@ ${ep.scenes.map((s) => `- **${s.code} (${s.durationSec}초)** | ${s.headline} �
 
   document.getElementById('btn-prev-stage').addEventListener('click', () => {
     stopPreview();
+    const topFlow = document.getElementById('btn-topbar-flow');
+    if (topFlow && state.settings.flowProjectUrl) topFlow.href = state.settings.flowProjectUrl;
+
     const idx = STAGES.findIndex((s) => s.id === state.activeStage);
     if (idx > 0) { state.activeStage = STAGES[idx - 1].id; saveState(); renderAll(); }
   });
 
   document.getElementById('btn-next-stage').addEventListener('click', () => {
     stopPreview();
+    const topFlow = document.getElementById('btn-topbar-flow');
+    if (topFlow && state.settings.flowProjectUrl) topFlow.href = state.settings.flowProjectUrl;
+
     const idx = STAGES.findIndex((s) => s.id === state.activeStage);
     if (idx < STAGES.length - 1) {
       state.activeStage = STAGES[idx + 1].id;
@@ -1689,6 +1724,7 @@ ${ep.scenes.map((s) => `- **${s.code} (${s.durationSec}초)** | ${s.headline} �
   document.getElementById('btn-open-settings').addEventListener('click', () => {
     document.getElementById('setting-mode').value = state.settings.mode;
     document.getElementById('setting-gemini-key').value = state.settings.geminiKey || '';
+    document.getElementById('setting-flow-url').value = state.settings.flowProjectUrl || 'https://flow.google.com/project/8dee7fdc-126f-4b18-b096-8a35fa57a84d';
     document.getElementById('setting-default-lang').value = state.settings.defaultLang || 'ko';
     modal.classList.add('open');
   });
@@ -1698,6 +1734,7 @@ ${ep.scenes.map((s) => `- **${s.code} (${s.durationSec}초)** | ${s.headline} �
   document.getElementById('btn-save-settings').addEventListener('click', () => {
     state.settings.mode = document.getElementById('setting-mode').value;
     state.settings.geminiKey = document.getElementById('setting-gemini-key').value.trim();
+    state.settings.flowProjectUrl = document.getElementById('setting-flow-url').value.trim() || 'https://flow.google.com/project/8dee7fdc-126f-4b18-b096-8a35fa57a84d';
     state.settings.defaultLang = document.getElementById('setting-default-lang').value;
     saveState();
     modal.classList.remove('open');

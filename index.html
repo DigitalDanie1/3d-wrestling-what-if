@@ -62,6 +62,7 @@
         </div>
 
         <div class="topbar-actions">
+          <a class="btn btn-sm btn-orange" id="btn-topbar-flow" href="https://flow.google.com/project/8dee7fdc-126f-4b18-b096-8a35fa57a84d" target="_blank" rel="noopener">↗ 내 Flow</a>
           <button class="btn btn-sm btn-cyan" id="btn-open-deliverables">📦 단계별 결과물</button>
           <button class="btn btn-sm" id="btn-prev-stage">← 이전 단계</button>
           <button class="btn btn-sm btn-primary" id="btn-next-stage">다음 단계 →</button>
@@ -99,6 +100,11 @@
       </div>
 
       <div class="field">
+        <label for="setting-flow-url">내 Google Flow 프로젝트 URL</label>
+        <input type="url" id="setting-flow-url" placeholder="https://flow.google.com/project/..." />
+      </div>
+
+      <div class="field">
         <label for="setting-default-lang">대본 기본 언어</label>
         <select id="setting-default-lang">
           <option value="ko">한국어 (MAT STORY @matstoryhq)</option>
@@ -117,6 +123,7 @@
 
   <script src="./vendor/three.min.js"></script>
   <script src="./engine3d.js"></script>
+  <script src="./pov-bridge.js"></script>
   <script src="./deliverables.js"></script>
   <script src="./app.js"></script>
   <script src="./whatif-autopilot.js"></script>
