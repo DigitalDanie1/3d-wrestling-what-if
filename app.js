@@ -2,6 +2,7 @@
   const STORAGE_KEY = 'wrestling_3d_whatif_os_ko_v2';
 
   const STAGES = [
+    { id: 'beatchain', num: '🎯', title: 'EP02 비트 체인 OS' },
     { id: 'deliverables', num: '📦', title: '전체 결과물 (01→05)' },
     { id: 'setup', num: '01', title: '경기 & What-If 설정' },
     { id: 'script', num: '02', title: '실제 vs What-If 대본' },
@@ -491,7 +492,7 @@
     } catch (_) {}
     return {
       activeEpisodeId: 'wi-01',
-      activeStage: 'deliverables',
+      activeStage: 'beatchain',
       settings: defaultSettings,
       episodes: createStarterEpisodes()
     };
@@ -521,7 +522,7 @@
   }
 
   function stageStatus(ep, stageId) {
-    if (stageId === 'deliverables') return 'done';
+    if (stageId === 'deliverables' || stageId === 'beatchain') return 'done';
     const t = ep.tasks;
     if (stageId === 'setup') return t.sourceClipReady && t.whatIfLocked ? 'done' : (t.sourceClipReady || t.whatIfLocked ? 'in-progress' : 'idle');
     if (stageId === 'script') return t.scriptApproved ? 'done' : 'idle';
@@ -690,7 +691,12 @@
     destroyEngines();
     const ep = getActiveEpisode();
     const container = document.getElementById('stage-container');
-    if (state.activeStage === 'deliverables' && window.WhatIfDeliverables) {
+    if (state.activeStage === 'beatchain' && window.WhatIfEp02BeatChain) {
+      window.WhatIfEp02BeatChain.renderEp02BeatChainStage(container, {
+        getFlowUrl: () => state.settings.flowProjectUrl,
+        showToast
+      });
+    } else if (state.activeStage === 'deliverables' && window.WhatIfDeliverables) {
       window.WhatIfDeliverables.renderDeliverablesHub(container, ep, getMedia(ep.id), getDeliverablesCtx());
     } else if (state.activeStage === 'setup') {
       renderSetupStage(container, ep);
@@ -1683,6 +1689,13 @@ ${ep.scenes.map((s) => `- **${s.code} (${s.durationSec}초)** | ${s.headline} �
     state.activeStage = 'setup';
     saveState();
     showToast(`${ep.code} 생성 완료`);
+    renderAll();
+  });
+
+  document.getElementById('btn-open-beatchain')?.addEventListener('click', () => {
+    stopPreview();
+    state.activeStage = 'beatchain';
+    saveState();
     renderAll();
   });
 
