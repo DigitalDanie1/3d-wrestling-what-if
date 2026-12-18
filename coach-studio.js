@@ -3,6 +3,7 @@
   const DEFAULT_FLOW_URL = 'https://flow.google.com/project/8dee7fdc-126f-4b18-b096-8a35fa57a84d';
 
   const STEPS = [
+    { id: 'draft', num: '🎬', label: '30.5초 가안 보기' },
     { id: 'freeze', num: '1', label: 'FREEZE 실수 분석' },
     { id: 'pov1', num: '2', label: 'POV 01 · 공격자 시점' },
     { id: 'pov2', num: '3', label: 'POV 02 · 방어자 실패' },
@@ -99,7 +100,7 @@ Heavy grounded wrestling physics, never third-person, no extra limbs, consistent
 
   function loadState() {
     const def = {
-      step: 'pov1',
+      step: 'draft',
       aspect: '9:16', // '9:16' | '16:9'
       showCoach: true,
       whatifSide: 'attack' // 'attack' | 'defense'
@@ -264,8 +265,36 @@ echo "완료 -> MATSTORY_EP02_${tag}.mp4"
 
     let mainHtml = '';
 
+    // ─── 0. 30.5초 가안 영상 바로 보기 ───
+    if (st.step === 'draft') {
+      mainHtml = `
+        <div class="cs-layout">
+          <div>
+            <div class="cs-stage-frame r9x16">
+              <div class="cs-stage-media">
+                <video src="./assets/ep02/EP02_DRAFT_9x16.mp4" controls playsinline preload="metadata"></video>
+              </div>
+            </div>
+          </div>
+          <div class="cs-panel">
+            <div class="cs-panel-tag">30.5초 9:16 가안(Animatic Draft) · VO + 효과음 −14 LUFS 포함</div>
+            <h3>🎬 EP02 전체 플로우 가안 (<code>EP02_DRAFT_9x16.mp4</code>)</h3>
+            <p class="cs-desc">확정된 8단계 흐름 그대로 <strong>원본(0–10s) → PAUSE(10–11.5s) → ⏪ Rewind(11.5–13s) → 공격 POV A2–A7(13–21.5s) → 방어 POV D1–D5(21.5–28s) → 핵심 요약(28–30.5s)</strong>을 한 번에 이어 붙인 가안입니다.</p>
+            <div class="cs-checklist-mini">
+              <div>✓ <strong>흐름 & 페이싱 확인용</strong>: 한/영 이중자막 + 한국어 TTS VO + 효과음 + 만두귀 코치 LIVE</div>
+              <div>⚠ <strong>SNS 게시 판정: 가안(게시 불가)</strong> — A2–A7 / D1–D5는 아직 정지 키프레임 기반이며, 유료 AI 영상으로 교체 + 원본 권리/본인 VO 확정 필요</div>
+            </div>
+            <div class="wiz-btn-stack" style="margin-top:auto;">
+              <button type="button" class="btn btn-primary" data-cs-dl-url="./assets/ep02/EP02_DRAFT_9x16.mp4" data-cs-dl-name="EP02_DRAFT_9x16.mp4">⬇ 30.5초 가안 MP4 다운로드 (12MB)</button>
+              <button type="button" class="btn btn-orange" data-cs-step="pov1">다음: 2. POV 01 유료 AI 10초 프롬프트로 교체하기 →</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     // ─── 1. FREEZE 실수 분석 ───
-    if (st.step === 'freeze') {
+    else if (st.step === 'freeze') {
       mainHtml = `
         <div class="cs-layout ${st.aspect === '16:9' ? 'wide' : ''}">
           <div>
@@ -476,7 +505,8 @@ echo "완료 -> MATSTORY_EP02_${tag}.mp4"
             <h3>5단계 · 핵심 요약 & 원클릭 내보내기 (${st.aspect})</h3>
             <p class="cs-desc">현재 선택된 비율(<strong>${st.aspect}</strong>)에 맞춰 유료 AI 프롬프트 팩과 FFmpeg 자동 합본 스크립트를 바로 내려받으세요.</p>
             <div class="wiz-btn-stack">
-              <button type="button" class="btn btn-primary" id="cs-dl-prompts">⬇ 유료 AI 프롬프트 전체 팩 (${st.aspect} · .txt)</button>
+              <button type="button" class="btn btn-primary" data-cs-dl-url="./assets/ep02/EP02_DRAFT_9x16.mp4" data-cs-dl-name="EP02_DRAFT_9x16.mp4">⬇ 30.5초 가안 MP4 다운로드 (12MB)</button>
+              <button type="button" class="btn btn-orange" id="cs-dl-prompts">⬇ 유료 AI 프롬프트 전체 팩 (${st.aspect} · .txt)</button>
               <button type="button" class="btn btn-cyan" id="cs-dl-ffmpeg">⬇ FFmpeg 합본 스크립트 (${st.aspect} · .sh)</button>
               <button type="button" class="btn" data-cs-dl-url="./assets/ep02/keyframes/all-keyframes-contact-sheet.jpg" data-cs-dl-name="EP02_12cut_contact_sheet.jpg">⬇ 12컷 키프레임 시트 (.jpg)</button>
               <button type="button" class="btn" data-cs-dl-url="./assets/ep02/ep02-source-segment.mp4" data-cs-dl-name="ep02-source-segment.mp4">⬇ 원본 경기 클립 (.mp4)</button>
