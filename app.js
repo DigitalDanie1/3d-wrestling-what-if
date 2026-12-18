@@ -423,16 +423,73 @@
   }
 
   function createBlankEpisode(num) {
-    const template = createStarterEpisodes()[0];
     return {
-      ...JSON.parse(JSON.stringify(template)),
-      id: `wi-${Date.now()}`,
-      code: `WHAT IF #${String(num).padStart(2, '0')}`,
-      title: '새 3D 레슬링 What-If 에피소드',
-      whatIfQuestion: '만약 선수가 반대 방향 카운터 기술을 선택했다면?',
-      event: '대회명 / 경기명 입력',
+      id: `ep-${Date.now()}-${num}`,
+      code: `EP${String(num).padStart(2, '0')}`,
+      title: '새 레슬링 What-If 에피소드',
+      whatIfQuestion: '',
+      event: '',
       youtubeUrl: '',
-      tasks: Object.fromEntries(Object.keys(template.tasks).map((k) => [k, false]))
+      startTime: '00:00',
+      endTime: '00:10',
+      attackerName: '',
+      attackerSinglet: '네이비 블루 싱글렛',
+      defenderName: '',
+      defenderSinglet: '노란색 싱글렛',
+      realOutcome: '',
+      altOutcome: '',
+      tasks: {
+        sourceClipReady: false,
+        whatIfLocked: false,
+        scriptApproved: false,
+        attackerFramesReady: false,
+        attackerVideoReady: false,
+        defenderFramesReady: false,
+        defenderVideoReady: false,
+        whatIfFramesReady: false,
+        whatIfVideoReady: false,
+        narrationReady: false,
+        sfxReady: false,
+        exported: false
+      },
+      scenes: [
+        { id: 'w1', code: '01 · 실제 경기 훅', branch: 'match', source: 'source_clip.mp4', durationSec: 5, headline: '', narration: '' },
+        { id: 'w2', code: '02 · 현실 · 공격자 3D 시점', branch: 'reality', source: 'pov_attacker_3d.mp4', durationSec: 8, headline: '', narration: '' },
+        { id: 'w3', code: '03 · 현실 · 수비자 실패 3D 시점', branch: 'reality', source: 'pov_defender_fail.mp4', durationSec: 8, headline: '', narration: '' },
+        { id: 'w4', code: '04 · WHAT IF · 3D 반격 분기', branch: 'whatif', source: 'whatif_counter_3d.mp4', durationSec: 9, headline: '', narration: '' },
+        { id: 'w5', code: '05 · 실제 경기 리플레이', branch: 'match', source: 'source_clip.mp4', durationSec: 6, headline: '', narration: '' }
+      ],
+      renders: {
+        attacker_pov: {
+          title: '공격자 3D 1인칭 시점 (현실)',
+          badge: '현실 · 공격자 시선',
+          filename: 'pov_attacker_3d.mp4',
+          cameraStyle: '1st-Person Headcam',
+          why: '상대 눈에서 왜 빈틈이 보였는지 1인칭으로 보여줍니다.',
+          i2vPrompt: ''
+        },
+        defender_fail: {
+          title: '수비자 실패 3D 시점 (현실)',
+          badge: '현실 · 수비자 시선',
+          filename: 'pov_defender_fail.mp4',
+          cameraStyle: '1st-Person Headcam',
+          why: '내가 왜 반응이 늦고 당했는지 체감시킵니다.',
+          i2vPrompt: ''
+        },
+        whatif_branch: {
+          title: 'WHAT-IF 반격 3D 분기 (가상)',
+          badge: 'WHAT IF · 가상 반격 결과',
+          filename: 'whatif_counter_3d.mp4',
+          cameraStyle: '1st-Person Headcam',
+          why: '되감기 후 올바른 순서로 반격하는 가상 시나리오를 보여줍니다.',
+          i2vPrompt: ''
+        }
+      },
+      audio: {
+        voice: '다큐멘터리 내레이터 (한국어)',
+        filename: `whatif_ep${String(num).padStart(2, '0')}_narration.wav`,
+        sfxNotes: ''
+      }
     };
   }
 
