@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = 'wrestling_3d_whatif_os_ko_v2';
+  const STORAGE_KEY = 'wrestling_3d_whatif_os_ko_v3';
 
   const STAGES = [
     { id: 'coach', num: '🥋', title: '코치 5단 복기실 (9:16·16:9)' },
@@ -124,6 +124,10 @@
   };
 
   function createStarterEpisodes() {
+    return [createBlankEpisode(1)];
+  }
+
+  function _unusedLegacyEpisodes() {
     return [
       {
         id: 'ms-01',
@@ -453,18 +457,7 @@
   }
 
   async function probeStarterClip() {
-    try {
-      const res = await fetch('./assets/source_clip.mp4', { method: 'HEAD' });
-      if (res.ok) {
-        const m = getMedia('wi-01');
-        if (!m.sourceClipUrl) {
-          m.sourceClipUrl = './assets/source_clip.mp4';
-          if (state.activeEpisodeId === 'wi-01' && (state.activeStage === 'setup' || state.activeStage === 'export' || state.activeStage === 'deliverables')) {
-            renderStage();
-          }
-        }
-      }
-    } catch (_) {}
+    // Clean-slate mode: do not auto-load demo clips
   }
 
   function loadState() {
@@ -484,18 +477,16 @@
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.episodes) && parsed.episodes.length > 0) {
           parsed.settings = { ...defaultSettings, ...(parsed.settings || {}) };
-          if (!parsed.episodes.some((e) => e.id === 'ms-01')) {
-            parsed.episodes.unshift(createStarterEpisodes()[0]);
-          }
           return parsed;
         }
       }
     } catch (_) {}
+    const fresh = createStarterEpisodes();
     return {
-      activeEpisodeId: 'wi-01',
+      activeEpisodeId: fresh[0].id,
       activeStage: 'coach',
       settings: defaultSettings,
-      episodes: createStarterEpisodes()
+      episodes: fresh
     };
   }
 
@@ -1761,14 +1752,27 @@ ${ep.scenes.map((s) => `- **${s.code} (${s.durationSec}초)** | ${s.headline} �
     renderTopbar();
   });
 
-  document.getElementById('btn-reset-demo').addEventListener('click', () => {
-    state.episodes = createStarterEpisodes();
-    state.activeEpisodeId = 'wi-01';
-    state.activeStage = 'setup';
+  function resetAllWork() {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem('wrestling_coach_studio_v2');
+    localStorage.removeItem('wrestling_ep02_beatchain_v2');
+    localStorage.removeItem('wrestling_pov_bridge_v1');
+    Object.keys(mediaStore).forEach((k) => delete mediaStore[k]);
+    window.WhatIfCoachStudio?.resetCoachStudio?.();
+    const fresh = createStarterEpisodes();
+    state.episodes = fresh;
+    state.activeEpisodeId = fresh[0].id;
+    state.activeStage = 'coach';
     saveState();
-    modal.classList.remove('open');
-    showToast('기본 예시 에피소드로 초기화했습니다');
+    showToast('모든 작업본을 초기화했습니다. 새 작업을 시작하세요!');
     renderAll();
+  }
+
+  document.getElementById('btn-clear-all')?.addEventListener('click', resetAllWork);
+
+  document.getElementById('btn-reset-demo').addEventListener('click', () => {
+    modal.classList.remove('open');
+    resetAllWork();
   });
 
   document.getElementById('btn-export-json').addEventListener('click', () => {

@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = 'wrestling_ep02_beatchain_v1';
+  const STORAGE_KEY = 'wrestling_ep02_beatchain_v2';
   const DEFAULT_FLOW_URL = 'https://flow.google.com/project/8dee7fdc-126f-4b18-b096-8a35fa57a84d';
 
   const WIZARD_STEPS = [
@@ -35,8 +35,8 @@
       action: '왼손으로 노랑 오른손을 왼쪽 아래로 쳐내기 (엉덩이 제자리)',
       forbid: '손싸움 · 슛 · 손목밴드 · 전신 금지',
       startRef: 'A1prime-start-clean.jpg', endRef: 'A2-end-target.jpg',
-      defaultStartUrl: './assets/ep02/keyframes/A1prime-start-clean.jpg',
-      defaultEndUrl: './assets/ep02/keyframes/A2-end-target.jpg',
+      defaultStartUrl: '',
+      defaultEndUrl: '',
       promptBody: `My left hand slaps the yellow opponent's gripping hand off my neck, knocking his hand down and outward to the left. My hips stay in place, I do not shoot yet. End pose: his hand is off my neck and dropped low, the path on that side is open.`
     },
     {
@@ -44,7 +44,7 @@
       action: '엉덩이를 수직으로 낮춤 (양손은 가드 유지)',
       forbid: '손 먼저 뻗기 · 허리만 숙이기 금지',
       startRef: 'A2 끝 프레임', endRef: 'A3-end-target.jpg',
-      defaultStartUrl: '', defaultEndUrl: './assets/ep02/keyframes/A3-end-target.jpg',
+      defaultStartUrl: '', defaultEndUrl: '',
       promptBody: `I drop my hips straight down into a low stance, knees bent, head up looking at his front leg on the left side of frame, the side I just cleared. My hands stay in guard and do not reach. End pose: low level-changed stance, feet still planted.`
     },
     {
@@ -52,7 +52,7 @@
       action: '열린 왼쪽으로 35° 대각선 앞발 착지 (손은 아직 안 닿음)',
       forbid: '손이 발보다 먼저 닿으면 즉시 FAIL · 정면 진입 금지',
       startRef: 'A3 끝 프레임', endRef: 'A4-end-target.jpg',
-      defaultStartUrl: '', defaultEndUrl: './assets/ep02/keyframes/A4-end-target.jpg',
+      defaultStartUrl: '', defaultEndUrl: '',
       promptBody: `I step my left foot diagonally forward to the left at 35 degrees to the outside of his front foot on the left side of frame, my right trail foot follows. My hands still do not touch his leg. End pose: lead foot landed beside his front foot, my shoulder at his thigh height.`
     },
     {
@@ -60,7 +60,7 @@
       action: '발 착지 후 양손으로 왼쪽 앞다리 감아 가슴에 잠금',
       forbid: '반대 다리 · 한 손 · 상대 얼굴 사라짐 금지',
       startRef: 'A4 끝 프레임', endRef: 'A5-end-target.jpg',
-      defaultStartUrl: '', defaultEndUrl: './assets/ep02/keyframes/A5-end-target.jpg',
+      defaultStartUrl: '', defaultEndUrl: '',
       promptBody: `Only after my foot has landed, both my hands wrap and lock behind his front leg on the left side of frame, pulling it tight to my chest, my left shoulder against the front of his thigh. His face stays visible in front. End pose: leg locked to my chest, hands clasped.`
     },
     {
@@ -68,7 +68,7 @@
       action: '잠금 유지하고 왼쪽 각도로 뒷발 밀어 드라이브',
       forbid: '들어올리기(리프트) · 잠금 풀림 금지',
       startRef: 'A5 끝 프레임', endRef: 'A6-end-target.jpg',
-      defaultStartUrl: '', defaultEndUrl: './assets/ep02/keyframes/A6-end-target.jpg',
+      defaultStartUrl: '', defaultEndUrl: '',
       promptBody: `Keeping his left-side leg locked to my chest, I drive forward and to the left off my right trail foot. He is pushed backward onto his heels. I do not lift him. End pose: he is falling backward, leg still locked.`
     },
     {
@@ -76,7 +76,7 @@
       action: '노랑 엉덩이/등 매트 착지, 위에서 컨트롤 유지',
       forbid: '위치 뒤집힘 · 3인칭 전환 금지',
       startRef: 'A6 끝 프레임', endRef: 'A7-end-target.jpg',
-      defaultStartUrl: '', defaultEndUrl: './assets/ep02/keyframes/A7-end-target.jpg',
+      defaultStartUrl: '', defaultEndUrl: '',
       promptBody: `He lands on his hip and back on the mat while I stay on top controlling the locked leg. End pose: he is down, I am on top, hold for score.`
     },
     {
@@ -84,7 +84,7 @@
       action: '남색 머리 화면 오른쪽, 내 양손이 머리·어깨 위',
       forbid: '먼저 도망 · 정수리만 보임 · 좌우 섞임 금지',
       startRef: 'D1 시작 키프레임', endRef: 'D1-end-target.jpg',
-      defaultStartUrl: '', defaultEndUrl: './assets/ep02/keyframes/D1-end-target.jpg',
+      defaultStartUrl: '', defaultEndUrl: '',
       promptBody: `The navy opponent shoots straight in low toward my legs, his face large in front of my camera, his head arriving on the right side of frame. My hands come down onto his head and shoulder. End pose: his head is in front of my chest on the right side of frame, my hands on him.`
     },
     {
@@ -92,7 +92,7 @@
       action: '엉덩이·양다리 뒤로 뻗어 가슴 체중으로 납작하게 압박',
       forbid: '무릎 꿇기 · 다리 잡힘 금지',
       startRef: 'D1 끝 프레임', endRef: 'D2-end-target.jpg',
-      defaultStartUrl: '', defaultEndUrl: './assets/ep02/keyframes/D2-end-target.jpg',
+      defaultStartUrl: '', defaultEndUrl: '',
       promptBody: `I sprawl: my hips shoot backward, both legs extend back with toes on the mat, my chest weight presses down on his head and shoulders. He flattens under me and cannot reach my legs. End pose: sprawled heavy on top of him.`
     },
     {
@@ -100,7 +100,7 @@
       action: '양손으로 남색 머리·어깨(오른쪽)를 매트에 고정',
       forbid: '목 조르기 · 노란 소매/장갑 금지',
       startRef: 'D2 끝 프레임', endRef: 'D3-end-target.jpg',
-      defaultStartUrl: '', defaultEndUrl: './assets/ep02/keyframes/D3-end-target.jpg',
+      defaultStartUrl: '', defaultEndUrl: '',
       promptBody: `Keeping my sprawl weight down, both my hands press his head and shoulder, still on the right side of frame, toward the mat and hold him flat. End pose: he is pinned flat, my hands fixed on his head and shoulder.`
     },
     {
@@ -108,7 +108,7 @@
       action: '오른팔 감고 왼손으로 오른손목 잡아 잠금',
       forbid: '정수리만 보임 · 팔다리 합체 금지',
       startRef: 'D3 끝 프레임', endRef: 'D4-end-target.jpg',
-      defaultStartUrl: '', defaultEndUrl: './assets/ep02/keyframes/D4-end-target.jpg',
+      defaultStartUrl: '', defaultEndUrl: '',
       promptBody: `I wrap my right arm around his head and arm, on the right side of frame, into a front headlock and my left hand grabs my right wrist to lock it, shifting my weight to that side. End pose: front headlock locked, his head fixed against my right side.`
     },
     {
@@ -116,7 +116,7 @@
       action: '오른쪽으로 돌아 남색 등 위 컨트롤 (+2)',
       forbid: '정수리 위주 · 3인칭 이탈 금지',
       startRef: 'D4 끝 프레임', endRef: 'D5-end-target.jpg',
-      defaultStartUrl: '', defaultEndUrl: './assets/ep02/keyframes/D5-end-target.jpg',
+      defaultStartUrl: '', defaultEndUrl: '',
       promptBody: `Keeping the front headlock locked with my right arm, I circle toward the right side of frame behind him and climb onto his back with my chest on his back. End pose: I am behind and on top controlling him, hold for score.`
     }
   ];
@@ -371,14 +371,12 @@ echo "완료 -> EP02_1080x1920_assembled.mp4"
 
           <div class="grid-2" style="margin-top:14px;">
             <div class="wiz-media-box">
-              <div class="wiz-media-label">원본 현실 구간 (생성 금지 · 그대로 사용)</div>
-              <video src="./assets/ep02/ep02-source-segment.mp4" controls playsinline preload="metadata"></video>
-              <button type="button" class="btn btn-sm" data-bc-dl-url="./assets/ep02/ep02-source-segment.mp4" data-bc-dl-name="ep02-source-segment.mp4">⬇ 원본 MP4 다운로드</button>
+              <div class="wiz-media-label">원본 현실 구간 (직접 업로드)</div>
+              <div class="wiz-empty-lg">기존 작업본이 비워졌습니다.<br/><span>코치 5단 복기실 또는 비트 생성 탭에서 새 영상을 올려 시작하세요.</span></div>
             </div>
             <div class="wiz-media-box">
-              <div class="wiz-media-label">전체 12컷 키프레임 목표 (A1' → A7, D1 → D5)</div>
-              <img src="./assets/ep02/keyframes/all-keyframes-contact-sheet.jpg" alt="12컷 키프레임" />
-              <button type="button" class="btn btn-sm" data-bc-dl-url="./assets/ep02/keyframes/all-keyframes-contact-sheet.jpg" data-bc-dl-name="all-keyframes-contact-sheet.jpg">⬇ 12컷 시트 다운로드</button>
+              <div class="wiz-media-label">키프레임 / 작업본 상태</div>
+              <div class="wiz-empty-lg">깨끗한 빈 작업 상태입니다.<br/><span>A2부터 시작 이미지를 직접 올려 진행할 수 있습니다.</span></div>
             </div>
           </div>
         </div>
