@@ -2,6 +2,7 @@
   const STORAGE_KEY = 'wrestling_3d_whatif_os_ko_v2';
 
   const STAGES = [
+    { id: 'coach', num: '🥋', title: '코치 5단 복기실 (9:16·16:9)' },
     { id: 'beatchain', num: '🎯', title: 'EP02 비트 체인 OS' },
     { id: 'deliverables', num: '📦', title: '전체 결과물 (01→05)' },
     { id: 'setup', num: '01', title: '경기 & What-If 설정' },
@@ -492,7 +493,7 @@
     } catch (_) {}
     return {
       activeEpisodeId: 'wi-01',
-      activeStage: 'beatchain',
+      activeStage: 'coach',
       settings: defaultSettings,
       episodes: createStarterEpisodes()
     };
@@ -522,7 +523,7 @@
   }
 
   function stageStatus(ep, stageId) {
-    if (stageId === 'deliverables' || stageId === 'beatchain') return 'done';
+    if (stageId === 'deliverables' || stageId === 'beatchain' || stageId === 'coach') return 'done';
     const t = ep.tasks;
     if (stageId === 'setup') return t.sourceClipReady && t.whatIfLocked ? 'done' : (t.sourceClipReady || t.whatIfLocked ? 'in-progress' : 'idle');
     if (stageId === 'script') return t.scriptApproved ? 'done' : 'idle';
@@ -691,7 +692,12 @@
     destroyEngines();
     const ep = getActiveEpisode();
     const container = document.getElementById('stage-container');
-    if (state.activeStage === 'beatchain' && window.WhatIfEp02BeatChain) {
+    if (state.activeStage === 'coach' && window.WhatIfCoachStudio) {
+      window.WhatIfCoachStudio.renderCoachStudio(container, {
+        getFlowUrl: () => state.settings.flowProjectUrl,
+        showToast
+      });
+    } else if (state.activeStage === 'beatchain' && window.WhatIfEp02BeatChain) {
       window.WhatIfEp02BeatChain.renderEp02BeatChainStage(container, {
         getFlowUrl: () => state.settings.flowProjectUrl,
         showToast
