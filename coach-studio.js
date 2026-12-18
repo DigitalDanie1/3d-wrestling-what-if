@@ -26,7 +26,11 @@
         startImg: './assets/ep02/keyframes/A1prime-start-clean.jpg',
         endImg: './assets/ep02/keyframes/A2-end-target.jpg',
         startPrompt: `Stylized 3D wrestling explainer, ${ratio}, ${fov}, locked true first-person POV from the navy-singlet attacker's eyes. My bare forearms and hands are large in the bottom foreground corners, left hand rising to clear. Directly in front of my camera (55-65% of frame height), the yellow-singlet defender stares straight at me in a collar-tie stance, his right hand reaching from the left side of frame. Plain navy and yellow singlets, clean skin, blue wrestling mat with yellow circle, dark arena spotlights. Sharp focus, grounded heavy stance.`,
-        i2vPrompt: `Image-to-video, 5 seconds, ${ratio}, ${fov}, locked first-person POV throughout (NEVER cut to third-person, NEVER show my torso or face). I am the navy-singlet attacker. Directly from the start frame, my bare left hand sharply slaps the yellow-singlet opponent's gripping hand downward and outward to the left. Immediately as his right arm drops away, the left side of his stance opens wide—my camera drops smoothly straight down in a heavy level change, locking eyes onto his exposed yellow-singlet lead thigh and ankle on the left side of frame while my bare hands stay tight in guard. Grounded heavy wrestling physics, subtle realistic breathing and impact shake, no dancing, opponent face stays consistent and front-facing.`,
+        i2vPrompt: `Image-to-video, 10 seconds single continuous shot, ${ratio}, ${fov}, locked true first-person POV throughout (NEVER cut to third-person, NEVER show my torso or face). I am the navy-singlet attacker; my bare forearms and hands stay large in the lower foreground.
+[0-3s] From the start frame, my bare left hand sharply slaps the yellow-singlet defender's gripping hand downward and outward to the left, clearing his hand off my neck and opening the left lane while my hips stay planted.
+[3-6.5s] Immediately I drop my hips straight down in a heavy level change and step my left lead foot diagonally 35 degrees outside his front foot FIRST (feet before hands), eyes locked on his exposed yellow-singlet lead thigh on the left side of frame.
+[6.5-10s] Only after stepping in, both bare hands wrap and clasp tight behind his left-side thigh against my chest, driving forward at an angle off my back foot until he falls backward onto the blue mat while I stay on top in control.
+Grounded heavy wrestling physics, subtle realistic breathing and impact shake, no lifting, no dancing, opponent face stays consistent and front-facing.`,
         negative: NEGATIVE_PROMPT
       },
       pov2: {
@@ -38,7 +42,11 @@
         startImg: './assets/ep02/keyframes/D1-end-target.jpg',
         endImg: './assets/ep02/keyframes/D2-end-target.jpg',
         startPrompt: `Stylized 3D wrestling explainer, ${ratio}, ${fov}, locked true first-person POV from the yellow-singlet defender's eyes. My bare skin forearms and hands (NO yellow sleeves, NO gloves, NO wristbands) extend forward from the bottom corners of frame. Directly in front of my camera, the navy-singlet attacker is locked eye-to-eye in an intense hand-fight, poised to drop level. Plain singlets, blue mat with yellow circle, dark arena crowd, dramatic overhead broadcast lighting.`,
-        i2vPrompt: `Image-to-video, 5 seconds, ${ratio}, ${fov}, locked first-person POV throughout (NEVER third-person, NEVER show my face or torso). I am the yellow-singlet defender with bare skin forearms in the lower foreground. While my hands reach stiffly forward trying to hold his wrists, the navy-singlet attacker suddenly drops below my sightline on the right side of frame and explodes forward—his head and shoulder fill the frame and drive hard into my chest/hips. Camera jolts violently with sudden contact shake, my feet lose ground, horizon tilts hard as the blue mat rushes up toward the lens while I get flattened. Heavy realistic wrestling momentum, crisp opponent face before impact, no extra limbs, no morphing.`,
+        i2vPrompt: `Image-to-video, 10 seconds single continuous shot, ${ratio}, ${fov}, locked true first-person POV throughout (NEVER third-person, NEVER show my face or torso). I am the yellow-singlet defender with bare skin forearms and hands in the lower foreground (NO yellow sleeves, NO gloves, NO wristbands).
+[0-3s] Intense wrist-and-collar hand-fighting eye-to-eye with the navy-singlet attacker directly in front of my camera; my arms reach stiffly forward trying to control his wrists while my feet stay flat and heavy.
+[3-6.5s] Suddenly the navy-singlet attacker drops sharply below my sightline toward the right side of frame and explodes forward—my reaction is half a beat late as his head and shoulder fill the lower frame and drive hard into my chest and hips.
+[6.5-10s] Violent impact camera shake as my feet leave the mat, the horizon tilts sharply sideways and upward, arena ceiling lights streak across the frame, and I slam flat onto the blue mat while he controls me from above.
+Heavy grounded wrestling momentum, crisp opponent face before impact, no extra limbs, no morphing, no dancing.`,
         negative: NEGATIVE_PROMPT
       },
       whatifAttack: {
@@ -49,7 +57,11 @@
         avatar: './assets/avatar/05_glasses_flash.png',
         startImg: './assets/ep02/keyframes/A2-end-target.jpg',
         endImg: './assets/ep02/keyframes/A7-end-target.jpg',
-        i2vPrompt: `Image-to-video, 5 seconds, ${ratio}, ${fov}, locked first-person POV from the navy-singlet attacker's eyes. From the cleared open left lane, I drop my hips straight down, step my left lead foot diagonally 35 degrees outside the yellow defender's front foot FIRST (feet before hands), then wrap and clasp both bare hands tight around his left-side thigh against my chest, driving forward at an angle off my back foot until he falls backward onto the blue mat while I stay on top in control. Heavy grounded wrestling physics, no lifting, no third-person cut, consistent faces.`,
+        i2vPrompt: `Image-to-video, 10 seconds single continuous shot, ${ratio}, ${fov}, locked true first-person POV from the navy-singlet attacker's eyes (NEVER third-person).
+[0-3s] My bare left hand slaps the yellow defender's gripping hand down and off to the left, opening the left lane cleanly.
+[3-6.5s] I drop my hips straight down into a heavy level change and step my left lead foot diagonally 35 degrees outside his front foot FIRST (feet before hands), keeping my hands in guard until my foot lands.
+[6.5-10s] Both bare hands wrap and lock his left-side thigh tight to my chest; I drive forward and left at an angle off my trail foot until he falls backward onto the blue mat and I hold top control for +2.
+Heavy grounded wrestling physics, no lifting, no dancing, consistent faces and plain navy/yellow singlets.`,
         negative: NEGATIVE_PROMPT
       },
       whatifDefense: {
@@ -60,7 +72,11 @@
         avatar: './assets/avatar/05_glasses_flash.png',
         startImg: './assets/ep02/keyframes/D2-end-target.jpg',
         endImg: './assets/ep02/keyframes/D5-end-target.jpg',
-        i2vPrompt: `Image-to-video, 5 seconds, ${ratio}, ${fov}, locked first-person POV from the yellow-singlet defender's eyes (bare skin forearms, no sleeves or gloves). As the navy-singlet attacker shoots low on the right side of frame, I shoot my hips backward in a heavy sprawl flattening him onto the mat, press both bare hands firmly down on his head and shoulder, wrap my right arm into a tight front headlock locking my left hand on my right wrist, and circle toward the right side of frame behind him onto his back for top control. Heavy grounded physics, opponent head stays visible on right side before circling behind, never third-person.`,
+        i2vPrompt: `Image-to-video, 10 seconds single continuous shot, ${ratio}, ${fov}, locked true first-person POV from the yellow-singlet defender's eyes (bare skin forearms in foreground, NO yellow sleeves, NO gloves).
+[0-2.5s] The navy-singlet attacker shoots straight in low toward my legs, his face large and front on the right side of frame; my bare hands drop firmly onto his head and shoulder.
+[2.5-6s] I shoot my hips backward in a heavy sprawl flattening him onto the blue mat, pressing both bare hands down on his head and shoulder so he cannot reach my legs.
+[6-10s] I wrap my right arm around his head and arm into a tight front headlock, my left hand locking onto my right wrist, then circle toward the right side of frame behind him and climb onto his back for top control (+2).
+Heavy grounded wrestling physics, never third-person, no extra limbs, consistent faces.`,
         negative: NEGATIVE_PROMPT
       }
     };
@@ -309,7 +325,7 @@ echo "완료 -> MATSTORY_EP02_${tag}.mp4"
 
             <div class="cs-prompt-box">
               <div class="cs-prompt-head">
-                <span>② 이미지→영상 모션 프롬프트 (I2V · 5초)</span>
+                <span>② 이미지→영상 10초 원샷 프롬프트 (I2V · 10초)</span>
                 <button type="button" class="btn btn-sm btn-orange" data-cs-copy-flow="pov1_i2v">복사 + Flow 열기 ↗</button>
               </div>
               <pre>${esc(d.i2vPrompt)}</pre>
@@ -367,7 +383,7 @@ echo "완료 -> MATSTORY_EP02_${tag}.mp4"
 
             <div class="cs-prompt-box">
               <div class="cs-prompt-head">
-                <span>② 이미지→영상 모션 프롬프트 (I2V · 5초)</span>
+                <span>② 이미지→영상 10초 원샷 프롬프트 (I2V · 10초)</span>
                 <button type="button" class="btn btn-sm btn-orange" data-cs-copy-flow="pov2_i2v">복사 + Flow 열기 ↗</button>
               </div>
               <pre>${esc(d.i2vPrompt)}</pre>
